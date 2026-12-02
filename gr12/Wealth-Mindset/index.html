@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 12 Life Skills — Lesson 1: Money, Mindsets and Markets</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-green: #22c55e;
+            --accent-gold: #f59e0b;
+            --accent-red: #ef4444;
+            --border: #334155;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .top-bar {
+            background: #020617;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .top-bar h1 {
+            font-size: 1.1rem;
+            margin: 0;
+            color: var(--text-muted);
+        }
+
+        .slide-counter {
+            background: var(--card-bg);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .slide-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            max-width: 960px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        .slide.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 1.7rem;
+            color: #ffffff;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 8px;
+        }
+
+        h3 { font-size: 1.1rem; color: #fff; margin-top: 0; }
+
+        p, li {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #cbd5e1;
+        }
+
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        .box {
+            background: #0f172a;
+            border: 1px solid var(--border);
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .box-green { border-left: 4px solid var(--accent-green); }
+        .box-red { border-left: 4px solid var(--accent-red); }
+        .box-gold { border-left: 4px solid var(--accent-gold); }
+        .box-blue { border-left: 4px solid var(--primary); }
+
+        .asset-card {
+            background: #0f172a;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .asset-card h3 { margin: 0 0 4px 0; font-size: 1rem; color: #fff; }
+        .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
+        .tag-low { background: #064e3b; color: #6ee7b7; }
+        .tag-med { background: #78350f; color: #fde047; }
+        .tag-high { background: #7f1d1d; color: #fca5a5; }
+
+        .drag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #0f172a;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px dashed var(--border);
+            min-height: 65px;
+            margin-bottom: 12px;
+        }
+
+        .drag-item {
+            background: var(--primary);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: grab;
+            user-select: none;
+        }
+
+        .drag-item:active { cursor: grabbing; }
+
+        .drop-zones {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .drop-zone {
+            background: #0f172a;
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .drop-zone.zone-assets { border-color: var(--accent-green); }
+        .drop-zone.zone-liabilities { border-color: var(--accent-red); }
+
+        .drop-zone h3 { margin: 0 0 6px 0; font-size: 1rem; text-align: center; }
+        .drop-zone.zone-assets h3 { color: var(--accent-green); }
+        .drop-zone.zone-liabilities h3 { color: var(--accent-red); }
+
+        .game-status {
+            margin-top: 10px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .ranking-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .ranking-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .rank-slot {
+            background: #0f172a;
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 8px;
+            min-height: 70px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 4px;
+        }
+
+        .rank-slot span.slot-label {
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+        }
+
+        .scenario-buckets {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .scenario-buckets { grid-template-columns: 1fr 1fr; }
+        }
+
+        .bucket-box {
+            background: #0f172a;
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 8px;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .bucket-box h4 {
+            margin: 0;
+            font-size: 0.75rem;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .sim-controls {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            align-items: center;
+        }
+
+        input[type="number"], input[type="text"], select {
+            background: #0f172a;
+            border: 1px solid var(--border);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        table.sim-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        table.sim-table th, table.sim-table td {
+            padding: 6px 8px;
+            border: 1px solid var(--border);
+            text-align: left;
+            font-size: 0.8rem;
+        }
+
+        table.sim-table th { background: #0f172a; color: var(--primary); }
+        table.sim-table tfoot td { background: #020617; font-weight: bold; }
+
+        .broker-container {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .broker-container { grid-template-columns: 1fr; }
+        }
+
+        .broker-card {
+            background: #0f172a;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .btn-buy {
+            background: var(--accent-green);
+            color: #000;
+            font-weight: bold;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-buy:hover { background: #16a34a; color: white; }
+
+        .btn-sim-market {
+            background: var(--accent-gold);
+            color: #000;
+            font-weight: bold;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-sim-market:hover { background: #d97706; color: white; }
+
+        .btn-reset {
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            float: right;
+        }
+
+        .submission-banner {
+            display: none;
+            background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+            border: 2px solid var(--accent-green);
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
+        }
+
+        .submission-banner h3 {
+            margin: 0 0 6px 0;
+            color: var(--accent-gold);
+            font-size: 1.05rem;
+        }
+
+        .submission-banner p {
+            margin: 0 0 10px 0;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+        }
+
+        .name-box-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .winner-stamp {
+            background: #0f172a;
+            border: 1px dashed var(--accent-green);
+            border-radius: 8px;
+            padding: 8px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            color: #6ee7b7;
+        }
+
+        .controls-bar {
+            background: #020617;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+        }
+
+        button.btn-nav {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button.btn-nav:hover { background: var(--primary-dark); }
+        button.btn-nav:disabled { background: var(--border); cursor: not-allowed; opacity: 0.5; }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <h1>Grade 12 Life Skills — Lesson 1: Money, Mindsets and Markets</h1>
+    <div class="slide-counter" id="counter">Slide 1 / 10</div>
+</div>
+
+<div class="slide-wrapper">
+
+    <!-- SLIDE 1 -->
+    <div class="slide active">
+        <h2>1. The Income vs. Wealth Challenge</h2>
+        <p>Before we discuss investing, answer this question:</p>
+        
+        <div class="grid-2">
+            <div class="box box-red">
+                <h3 style="margin-top:0; color:var(--accent-red);">Person A (High Income)</h3>
+                <ul>
+                    <li>Earns: <strong>€100,000 / year</strong></li>
+                    <li>Spends: <strong>€98,000 / year</strong> (luxury leases, dining out, new gadgets)</li>
+                    <li>Annual Net Savings: <strong>€2,000</strong></li>
+                </ul>
+            </div>
+            <div class="box box-green">
+                <h3 style="margin-top:0; color:var(--accent-green);">Person B (Modest Income)</h3>
+                <ul>
+                    <li>Earns: <strong>€40,000 / year</strong></li>
+                    <li>Spends: <strong>€30,000 / year</strong> (controlled expenses)</li>
+                    <li>Annual Net Savings/Invested: <strong>€10,000</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="box box-gold" style="margin-top:16px;">
+            <strong>Key Insight:</strong> Income is cash <em>inflow</em>. Wealth is what you <em>keep and grow</em>. Most people confuse <strong>looking rich</strong> (spending on liabilities) with <strong>building wealth</strong> (owning assets).
+        </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide">
+        <h2>2. Assets vs. Liabilities</h2>
+        <p>The fundamental rule of financial independence:</p>
+        
+        <div class="grid-2">
+            <div class="box box-green">
+                <h3 style="margin-top:0; color:var(--accent-green);">What is an ASSET?</h3>
+                <p>Anything that puts money in your pocket over time (increases in value or generates recurring income).</p>
+                <ul>
+                    <li>Broad-Market Index ETFs & Stocks</li>
+                    <li>High-yield savings accounts</li>
+                    <li>Real Estate / Rental property</li>
+                </ul>
+            </div>
+            <div class="box box-red">
+                <h3 style="margin-top:0; color:var(--accent-red);">What is a LIABILITY?</h3>
+                <p>Anything that takes money out of your pocket over time (loses value or incurs recurring costs).</p>
+                <ul>
+                    <li>Brand-new car financed on credit</li>
+                    <li>Designer clothes & electronics</li>
+                    <li>High-interest consumer debt</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide">
+        <h2>3. Interactive Challenge: Asset or Liability?</h2>
+        <p style="font-size:0.9rem; margin-bottom:10px;">Drag each item into the correct bucket below!</p>
+
+        <div class="drag-container" id="item-pool" ondragover="allowDrop(event)" ondrop="drop(event)">
+            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="item1" data-type="asset">€50/mo Global ETF Sparplan</div>
+            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="item2" data-type="liability">Brand-new Car on Lease (€350/mo)</div>
+            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="item3" data-type="asset">Emergency Savings (3% Interest)</div>
+            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="item4" data-type="liability">Designer Sneakers (€300)</div>
+            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="item5" data-type="asset">Rental Apartment Sub-let</div>
+            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="item6" data-type="liability">Unused Gym Membership (€40/mo)</div>
+            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="item7" data-type="asset">Dividend-Paying Stocks</div>
+            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="item8" data-type="liability">Buy Now Pay Later Loan</div>
+            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="item9" data-type="asset">Government Bond Fund</div>
+            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="item10" data-type="liability">Smartphone on 24-mo Contract</div>
+        </div>
+
+        <div class="drop-zones">
+            <div class="drop-zone zone-assets" ondragover="allowDrop(event)" ondrop="drop(event)" id="zone-assets">
+                <h3>📥 ASSETS (Puts money IN)</h3>
+            </div>
+            <div class="drop-zone zone-liabilities" ondragover="allowDrop(event)" ondrop="drop(event)" id="zone-liabilities">
+                <h3>📤 LIABILITIES (Takes money OUT)</h3>
+            </div>
+        </div>
+
+        <div class="game-status" id="game-status">Sort all items to check your score!</div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide">
+        <h2>4. The 4 Main Asset Classes</h2>
+        <p style="margin-bottom:10px;">Review the primary tools for storing and growing wealth:</p>
+
+        <div class="asset-card">
+            <h3>1. Cash & Guaranteed Savings <span class="tag tag-low">Risk: Very Low</span> <span class="tag tag-low">Return: 1–3%</span></h3>
+            <p style="margin:2px 0; font-size:0.85rem;">Tagesgeld, Festgeld, bank deposits. Protected up to €100k. Essential for emergency funds, but loses purchasing power to inflation long-term.</p>
+        </div>
+
+        <div class="asset-card">
+            <h3>2. Real Estate & REITs <span class="tag tag-med">Risk: Medium</span> <span class="tag tag-med">Return: Medium-High</span></h3>
+            <p style="margin:2px 0; font-size:0.85rem;">
+                <strong>REIT (Real Estate Investment Trust):</strong> Companies that pool money to buy large property portfolios (apartments, malls). Lets you earn rental dividends without needing €300k upfront to buy a physical building!
+            </p>
+        </div>
+
+        <div class="asset-card">
+            <h3>3. Stocks & Broad-Market ETFs <span class="tag tag-med">Risk: Medium</span> <span class="tag tag-high">Return: 7–9% Avg</span></h3>
+            <p style="margin:2px 0; font-size:0.85rem;">
+                <strong>ETF (Exchange-Traded Fund):</strong> A single "basket" holding tiny pieces of 1,000+ global companies (e.g. MSCI World). Short-term market swings, but instant diversification and ultra-low fees (TER &lt; 0.2%).
+            </p>
+        </div>
+
+        <div class="asset-card">
+            <h3>4. Speculative / High-Risk Assets <span class="tag tag-high">Risk: Extreme</span> <span class="tag tag-high">Return: Unpredictable</span></h3>
+            <p style="margin:2px 0; font-size:0.85rem;">Crypto, meme coins, day trading. High risk of total loss. Never rely on speculative assets as a core savings strategy!</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 5 -->
+    <div class="slide">
+        <h2>5. Group Challenge: Asset Class Battleground</h2>
+        <p>In your groups (3–4 students), use the 4 Asset Cards on Slide 4 to complete these 3 tasks:</p>
+
+        <div class="box box-gold" style="margin-bottom:12px;">
+            <h3 style="margin-top:0; color:#fff; font-size:1rem;">Task 1: The Ranking Challenge</h3>
+            <p style="margin:0; font-size:0.9rem;">Rank the 4 assets from <strong>Highest Risk</strong> down to <strong>Lowest Risk</strong>.</p>
+        </div>
+
+        <div class="box box-blue" style="margin-bottom:12px;">
+            <h3 style="margin-top:0; color:#fff; font-size:1rem;">Task 2: Match the Student Scenarios</h3>
+            <ul style="margin:0; padding-left:18px; font-size:0.85rem;">
+                <li><strong>Scenario A:</strong> You are 19 and saving €1,500 for emergency tech repairs / deposit. <em>Which asset class?</em></li>
+                <li><strong>Scenario B:</strong> You are 20 and investing €50/mo for 30 years without touching it. <em>Which asset class?</em></li>
+                <li><strong>Scenario C:</strong> A friend hypes a new crypto coin. <em>Which asset class?</em></li>
+            </ul>
+        </div>
+
+        <div class="box box-green">
+            <h3 style="margin-top:0; color:#fff; font-size:1rem;">Task 3: Golden Rule Trade-Off</h3>
+            <p style="margin:0; font-size:0.85rem;">Why is keeping 100% of your savings in a bank account a <strong>hidden long-term risk</strong>? (Hint: Think Inflation!)</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 6 -->
+    <div class="slide">
+        <h2>6. Class Solutions: Drag & Verify Student Answers</h2>
+
+        <p style="font-size:0.85rem; font-weight:bold; color:var(--accent-gold); margin: 4px 0;">TASK 1: Drag the 4 Asset Cards into slots ranked from HIGHEST RISK to LOWEST RISK:</p>
+        
+        <div class="drag-container" id="rank-card-pool" ondragover="allowDrop(event)" ondrop="dropGeneric(event)">
+            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="card-cash" data-rank="4" style="background:#0f766e;">1. Cash & Guaranteed Savings</div>
+            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="card-re" data-rank="3" style="background:#b45309;">2. Real Estate & REITs</div>
+            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="card-etf" data-rank="2" style="background:#1d4ed8;">3. Stocks & Broad-Market ETFs</div>
+            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="card-crypto" data-rank="1" style="background:#b91c1c;">4. Speculative Assets & Crypto</div>
+        </div>
+
+        <div class="ranking-grid">
+            <div class="rank-slot" id="slot-rank1" data-rank="1" ondragover="allowDrop(event)" ondrop="dropGeneric(event)">
+                <span class="slot-label">RANK 1 (Highest Risk)</span>
+            </div>
+            <div class="rank-slot" id="slot-rank2" data-rank="2" ondragover="allowDrop(event)" ondrop="dropGeneric(event)">
+                <span class="slot-label">RANK 2 (High/Med Risk)</span>
+            </div>
+            <div class="rank-slot" id="slot-rank3" data-rank="3" ondragover="allowDrop(event)" ondrop="dropGeneric(event)">
+                <span class="slot-label">RANK 3 (Med/Low Risk)</span>
+            </div>
+            <div class="rank-slot" id="slot-rank4" data-rank="4" ondragover="allowDrop(event)" ondrop="dropGeneric(event)">
+                <span class="slot-label">RANK 4 (Lowest Risk)</span>
+            </div>
+        </div>
+
+        <p style="font-size:0.85rem; font-weight:bold; color:var(--primary); margin: 12px 0 4px 0;">TASK 2: Drag Scenarios A, B, and C into their matching Asset Class bucket:</p>
+
+        <div class="drag-container" id="scenario-pool" ondragover="allowDrop(event)" ondrop="dropGeneric(event)">
+            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="scen-A" data-bucket="bucket-cash">Scenario A (€1,500 Emergency Fund)</div>
+            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="scen-B" data-bucket="bucket-etf">Scenario B (€50/mo 30-Yr Wealth)</div>
+            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="scen-C" data-bucket="bucket-crypto">Scenario C (Friend Hypes Crypto Coin)</div>
+        </div>
+
+        <div class="scenario-buckets">
+            <div class="bucket-box" id="bucket-cash" data-bucket="bucket-cash" ondragover="allowDrop(event)" ondrop="dropGeneric(event)">
+                <h4>Cash & Savings</h4>
+            </div>
+            <div class="bucket-box" id="bucket-re" data-bucket="bucket-re" ondragover="allowDrop(event)" ondrop="dropGeneric(event)">
+                <h4>Real Estate / REITs</h4>
+            </div>
+            <div class="bucket-box" id="bucket-etf" data-bucket="bucket-etf" ondragover="allowDrop(event)" ondrop="dropGeneric(event)">
+                <h4>Stocks & ETFs</h4>
+            </div>
+            <div class="bucket-box" id="bucket-crypto" data-bucket="bucket-crypto" ondragover="allowDrop(event)" ondrop="dropGeneric(event)">
+                <h4>Speculative / Crypto</h4>
+            </div>
+        </div>
+
+        <div class="game-status" id="slide6-status">Drag cards to complete the class check!</div>
+    </div>
+
+    <!-- SLIDE 7 -->
+    <div class="slide">
+        <h2>7. Example Simulator: Broad-Market ETF Growth</h2>
+        <p>What happens when an 18-year-old sets up an automated monthly savings plan (<em>Sparplan</em>) into a broad-market ETF averaging <strong>7% annual return</strong> over 40 years?</p>
+
+        <div class="sim-controls">
+            <label for="monthly-input">Monthly Savings (€): </label>
+            <input type="number" id="monthly-input" value="50" min="10" max="1000" onchange="updateSim()">
+        </div>
+
+        <table class="sim-table">
+            <thead>
+                <tr>
+                    <th>Time Horizon</th>
+                    <th>Your Total Contributions</th>
+                    <th>Final Portfolio Value</th>
+                    <th>Free Compound Growth</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>10 Years (Age 28)</strong></td>
+                    <td id="c-10">€6,000</td>
+                    <td id="v-10">€8,654</td>
+                    <td id="g-10" style="color:var(--accent-green); font-weight:bold;">+ €2,654</td>
+                </tr>
+                <tr>
+                    <td><strong>20 Years (Age 38)</strong></td>
+                    <td id="c-20">€12,000</td>
+                    <td id="v-20">€26,046</td>
+                    <td id="g-20" style="color:var(--accent-green); font-weight:bold;">+ €14,046</td>
+                </tr>
+                <tr>
+                    <td><strong>30 Years (Age 48)</strong></td>
+                    <td id="c-30">€18,000</td>
+                    <td id="v-30">€60,998</td>
+                    <td id="g-30" style="color:var(--accent-green); font-weight:bold;">+ €42,998</td>
+                </tr>
+                <tr>
+                    <td><strong>40 Years (Age 58)</strong></td>
+                    <td id="c-40">€24,000</td>
+                    <td id="v-40">€131,241</td>
+                    <td id="g-40" style="color:var(--accent-green); font-weight:bold;">+ €107,241</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SLIDE 8: 5-YEAR CLASS ETF TRADING COMPETITION -->
+    <div class="slide">
+        <h2>8. 5-Year Portfolio Challenge! <button class="btn-reset" onclick="resetBroker()">Reset Portfolio</button></h2>
+        <p style="font-size:0.85rem; margin-bottom:6px;">Invest your full <strong>€1,000 budget</strong> across funds below. Advance 5 market years, screenshot your final dashboard, and upload to Toddle!</p>
+
+        <div class="broker-container">
+            <!-- BUY ORDER FORM -->
+            <div class="broker-card">
+                <h3 style="color:var(--primary);">📈 Select Fund & Order</h3>
+                
+                <label style="font-size:0.85rem; display:block; margin-bottom:4px;">Select Fund:</label>
+                <select id="etf-select" onchange="updateBrokerPrice()" style="width:100%; margin-bottom:8px;">
+                    <option value="msci">🟢 MSCI World Global Index — Low Volatility (€85.00)</option>
+                    <option value="sp500">🟡 S&P 500 US Large-Cap — Moderate Volatility (€240.00)</option>
+                    <option value="clean">🔴 Global Clean Tech ETF — High Volatility (€22.50)</option>
+                </select>
+
+                <div style="font-size:0.85rem; margin-bottom:8px;">
+                    <strong>Current Share Price:</strong> <span id="share-price-display" style="color:var(--accent-gold);">€85.00</span><br>
+                    <span style="font-size:0.75rem; color:var(--text-muted);">Flat Fee: €1.00 per trade</span>
+                </div>
+
+                <label style="font-size:0.85rem; display:block; margin-bottom:4px;">Number of Shares (Fractional allowed, e.g. 0.2):</label>
+                <input type="number" id="share-qty" value="1" min="0.1" step="0.1" style="width:100%; margin-bottom:8px;" oninput="calcOrderTotal()">
+
+                <div style="font-size:0.85rem; margin-bottom:8px;">
+                    <strong>Total Cost:</strong> <span id="order-total-display" style="color:var(--accent-green);">€86.00</span>
+                </div>
+
+                <button class="btn-buy" id="buy-btn" onclick="executeBuyOrder()">BUY SHARES NOW</button>
+                <button class="btn-sim-market" id="adv-btn" onclick="simulateMarketYear()">🎲 ADVANCE MARKET (+1 YEAR)</button>
+            </div>
+
+            <!-- PORTFOLIO DASHBOARD -->
+            <div class="broker-card">
+                <h3 style="color:var(--accent-green);">💼 Portfolio Dashboard <span id="year-counter" style="float:right; font-size:0.85rem; color:var(--accent-gold);">Year: 0 / 5</span></h3>
+                <div style="font-size:0.85rem; margin-bottom:6px;">
+                    Cash Balance: <strong id="cash-bal" style="color:var(--accent-green);">€1,000.00</strong><br>
+                    Total Net Worth (Cash + Shares): <strong id="total-net-worth" style="color:#fff;">€1,000.00</strong>
+                </div>
+
+                <table class="sim-table">
+                    <thead>
+                        <tr>
+                            <th>Fund</th>
+                            <th>Shares</th>
+                            <th>Purchase Value</th>
+                            <th>Current Value</th>
+                            <th>Profit / Loss (€ & %)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="portfolio-tbody">
+                        <tr>
+                            <td colspan="5" style="text-align:center; color:var(--text-muted);">No shares purchased yet.</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2">SHARES SUB-TOTAL</td>
+                            <td id="foot-purchased">€0.00</td>
+                            <td id="foot-current">€0.00</td>
+                            <td id="foot-pl" style="color:var(--accent-green);">€0.00 (0.0%)</td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <div id="broker-msg" style="margin-top:6px; font-size:0.8rem; font-weight:bold; text-align:center;"></div>
+                
+                <!-- TODDLE SUBMISSION BANNER WITH NAME INPUT & WINNER STAMP -->
+                <div class="submission-banner" id="toddle-banner">
+                    <h3>🏆 DID YOU DOMINATE THE MARKET?</h3>
+                    <p>Year 5 is complete! Enter your name below, then take a screenshot of this dashboard and upload to Toddle!</p>
+                    
+                    <div class="name-box-wrapper">
+                        <label for="student-name-input" style="font-size:0.85rem; font-weight:bold; color:#fff;">Student Name:</label>
+                        <input type="text" id="student-name-input" placeholder="Type your name here..." style="width:180px;" oninput="updateWinnerStamp()">
+                    </div>
+
+                    <div class="winner-stamp" id="winner-stamp-display">
+                        Investor: <strong>[Your Name]</strong> | Final Worth: <strong>€1,000.00</strong> | Profit: <strong>0.0%</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9 -->
+    <div class="slide">
+        <h2>9. The 3 Golden Rules of Wealth Building</h2>
+        
+        <div class="box box-blue" style="margin-bottom:12px;">
+            <h3 style="margin-top:0; color:#fff; font-size:1rem;">1. Pay Yourself First</h3>
+            <p style="margin:0; font-size:0.9rem;">Set up an automated transfer to your investment account on the day you receive your paycheck—before spending money on non-essentials.</p>
+        </div>
+
+        <div class="box box-green" style="margin-bottom:12px;">
+            <h3 style="margin-top:0; color:#fff; font-size:1rem;">2. Diversify & Keep Fees Low</h3>
+            <p style="margin:0; font-size:0.9rem;">Never buy individual stock tips or high-fee bank products. Broad-market index ETFs spread risk across thousands of global companies at low costs (TER &lt; 0.2%).</p>
+        </div>
+
+        <div class="box box-gold">
+            <h3 style="margin-top:0; color:#fff; font-size:1rem;">3. Time in the Market &gt; Timing the Market</h3>
+            <p style="margin:0; font-size:0.9rem;">Starting at 18 with €25/month beats starting at age 35 with €150/month because compound growth needs time to work its magic.</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 10 -->
+    <div class="slide">
+        <h2>10. Lesson 1 Exit Ticket</h2>
+        <p>Before leaving today, write down brief answers to these two questions:</p>
+
+        <div class="box box-blue" style="margin-top:16px;">
+            <ol style="padding-left:20px; margin:0;">
+                <li style="margin-bottom:12px;">
+                    <strong>Question 1:</strong> Which asset class do you plan to use in your early 20s, and why?
+                </li>
+                <li>
+                    <strong>Question 2:</strong> Why is leaving 100% of your savings in a basic bank account a hidden financial risk over a 10-year period?
+                </li>
+            </ol>
+        </div>
+
+        <p style="margin-top:20px; color:var(--text-muted); font-size:0.85rem;">
+            NEXT LESSON preview: <em>Decoding Your Future Paycheck & The 3-Pillar Pension System!</em>
+        </p>
+    </div>
+
+</div>
+
+<!-- Navigation Controls -->
+<div class="controls-bar">
+    <button class="btn-nav" id="prev-btn" onclick="changeSlide(-1)">← Previous</button>
+    <button class="btn-nav" id="next-btn" onclick="changeSlide(1)">Next →</button>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('counter');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+
+    function updateSlide() {
+        slides.forEach((slide, index) => {
+            slide.classList.toggle('active', index === currentSlide);
+        });
+        counter.textContent = `Slide ${currentSlide + 1} / ${slides.length}`;
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === slides.length - 1;
+    }
+
+    function changeSlide(direction) {
+        currentSlide += direction;
+        if (currentSlide < 0) currentSlide = 0;
+        if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+        updateSlide();
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') changeSlide(1);
+        if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    // DRAG AND DROP LOGIC
+    function allowDrop(ev) { ev.preventDefault(); }
+    function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
+
+    function drop(ev) {
+        ev.preventDefault();
+        const data = ev.dataTransfer.getData("text");
+        const draggedElement = document.getElementById(data);
+        let dropTarget = ev.target;
+        while (!dropTarget.classList.contains('drop-zone') && !dropTarget.classList.contains('drag-container')) {
+            dropTarget = dropTarget.parentElement;
+        }
+        dropTarget.appendChild(draggedElement);
+        checkGameScore();
+    }
+
+    function checkGameScore() {
+        const pool = document.getElementById('item-pool');
+        const status = document.getElementById('game-status');
+        if (pool.children.length > 0) {
+            status.textContent = `Sort remaining ${pool.children.length} item(s) to check your score!`;
+            status.style.color = "var(--text-light)";
+            return;
+        }
+        const assetZone = document.getElementById('zone-assets');
+        const liabilityZone = document.getElementById('zone-liabilities');
+        let correct = 0;
+        Array.from(assetZone.children).forEach(child => { if (child.dataset && child.dataset.type === 'asset') correct++; });
+        Array.from(liabilityZone.children).forEach(child => { if (child.dataset && child.dataset.type === 'liability') correct++; });
+        if (correct === 10) {
+            status.textContent = "🎉 Perfect Score! 10 / 10 Assets & Liabilities correctly identified!";
+            status.style.color = "var(--accent-green)";
+        } else {
+            status.textContent = `You scored ${correct} / 10. Check which items might belong in the other bucket!`;
+            status.style.color = "var(--accent-gold)";
+        }
+    }
+
+    function dropGeneric(ev) {
+        ev.preventDefault();
+        const data = ev.dataTransfer.getData("text");
+        const draggedElement = document.getElementById(data);
+        let dropTarget = ev.target;
+        while (!dropTarget.classList.contains('rank-slot') && !dropTarget.classList.contains('bucket-box') && !dropTarget.classList.contains('drag-container')) {
+            dropTarget = dropTarget.parentElement;
+        }
+        dropTarget.appendChild(draggedElement);
+        checkSlide6Status();
+    }
+
+    function checkSlide6Status() {
+        const status = document.getElementById('slide6-status');
+        const slots = document.querySelectorAll('.rank-slot');
+        let rankCorrect = 0, rankPlaced = 0;
+        slots.forEach(slot => {
+            const item = slot.querySelector('.drag-item');
+            if (item) {
+                rankPlaced++;
+                if (item.dataset.rank === slot.dataset.rank) { rankCorrect++; slot.style.borderColor = "var(--accent-green)"; }
+                else { slot.style.borderColor = "var(--accent-red)"; }
+            } else { slot.style.borderColor = "var(--border)"; }
+        });
+
+        const buckets = document.querySelectorAll('.bucket-box');
+        let scenCorrect = 0, scenPlaced = 0;
+        buckets.forEach(bucket => {
+            const items = bucket.querySelectorAll('.drag-item');
+            if (items.length > 0) {
+                scenPlaced += items.length;
+                items.forEach(item => {
+                    if (item.dataset.bucket === bucket.dataset.bucket) { scenCorrect++; bucket.style.borderColor = "var(--accent-green)"; }
+                    else { bucket.style.borderColor = "var(--accent-red)"; }
+                });
+            } else { bucket.style.borderColor = "var(--border)"; }
+        });
+
+        if (rankPlaced === 4 && scenPlaced === 3) {
+            if (rankCorrect === 4 && scenCorrect === 3) {
+                status.textContent = "🎉 Outstanding! All Risk Ranks and Scenarios are 100% Correct!";
+                status.style.color = "var(--accent-green)";
+            } else {
+                status.textContent = "Some answers are highlighted in red! Drag incorrect items to different slots/buckets.";
+                status.style.color = "var(--accent-red)";
+            }
+        } else {
+            status.textContent = `Ranking: ${rankPlaced}/4 placed | Scenarios: ${scenPlaced}/3 placed`;
+            status.style.color = "var(--accent-gold)";
+        }
+    }
+
+    // SIMULATOR LOGIC (SLIDE 7)
+    function updateSim() {
+        const p = parseFloat(document.getElementById('monthly-input').value) || 0;
+        const r = 0.07 / 12;
+        [10, 20, 30, 40].forEach(years => {
+            const n = years * 12;
+            const fv = p * ((Math.pow(1 + r, n) - 1) / r);
+            const contrib = p * n;
+            const growth = fv - contrib;
+            document.getElementById(`c-${years}`).textContent = `€${Math.round(contrib).toLocaleString()}`;
+            document.getElementById(`v-${years}`).textContent = `€${Math.round(fv).toLocaleString()}`;
+            document.getElementById(`g-${years}`).textContent = `+ €${Math.round(growth).toLocaleString()}`;
+        });
+    }
+
+    // BROKER SIMULATOR LOGIC (SLIDE 8)
+    const basePrices = { msci: 85.00, sp500: 240.00, clean: 22.50 };
+    let currentPrices = { ...basePrices };
+    const etfNames = { 
+        msci: '🟢 MSCI World ETF', 
+        sp500: '🟡 S&P 500 ETF', 
+        clean: '🔴 Clean Tech ETF' 
+    };
+    
+    let userCash = 1000.00;
+    let userPortfolio = {
+        msci: { shares: 0, cost: 0 },
+        sp500: { shares: 0, cost: 0 },
+        clean: { shares: 0, cost: 0 }
+    };
+    let marketYear = 0;
+
+    function updateBrokerPrice() {
+        const select = document.getElementById('etf-select').value;
+        const price = currentPrices[select];
+        document.getElementById('share-price-display').textContent = `€${price.toFixed(2)}`;
+        calcOrderTotal();
+    }
+
+    function calcOrderTotal() {
+        const select = document.getElementById('etf-select').value;
+        const qty = parseFloat(document.getElementById('share-qty').value) || 0;
+        const price = currentPrices[select];
+        const total = (qty * price) + (qty > 0 ? 1.00 : 0);
+        document.getElementById('order-total-display').textContent = `€${total.toFixed(2)}`;
+    }
+
+    function executeBuyOrder() {
+        if (marketYear >= 5) return;
+        const select = document.getElementById('etf-select').value;
+        const qty = parseFloat(document.getElementById('share-qty').value) || 0;
+        const price = currentPrices[select];
+        const fee = 1.00;
+        const totalCost = (qty * price) + fee;
+        const msg = document.getElementById('broker-msg');
+
+        if (qty <= 0) {
+            msg.textContent = "Please enter a valid quantity of shares.";
+            msg.style.color = "var(--accent-red)";
+            return;
+        }
+
+        if (totalCost > userCash) {
+            msg.textContent = `Insufficient cash! Order costs €${totalCost.toFixed(2)} (inc. €1 fee), but you only have €${userCash.toFixed(2)}.`;
+            msg.style.color = "var(--accent-red)";
+            return;
+        }
+
+        userCash -= totalCost;
+        userPortfolio[select].shares += qty;
+        userPortfolio[select].cost += (qty * price);
+
+        msg.textContent = `BOUGHT: ${qty} share(s) of ${etfNames[select]} at €${price.toFixed(2)}!`;
+        msg.style.color = "var(--accent-green)";
+
+        renderPortfolio();
+    }
+
+    function simulateMarketYear() {
+        const msg = document.getElementById('broker-msg');
+        
+        // Ensure students spend down to within €10 remaining cash before advancing
+        if (marketYear === 0 && userCash >= 10.00) {
+            msg.textContent = `MUST SPEND WITHIN €10 OF €1,000 BUDGET! You still have €${userCash.toFixed(2)} remaining. (Tip: Buy fractional shares like 0.2 to spend down!)`;
+            msg.style.color = "var(--accent-red)";
+            return;
+        }
+
+        if (marketYear >= 5) return;
+        marketYear++;
+
+        const msciReturn = 0.02 + (Math.random() * 0.08);    // Low: +2% to +10%
+        const spReturn = 0.03 + (Math.random() * 0.10);      // Med: +3% to +13%
+        const cleanReturn = -0.18 + (Math.random() * 0.42);   // High: -18% to +24%
+
+        currentPrices.msci *= (1 + msciReturn);
+        currentPrices.sp500 *= (1 + spReturn);
+        currentPrices.clean *= (1 + cleanReturn);
+
+        if (marketYear < 5) {
+            msg.textContent = `YEAR ${marketYear} COMPLETE! MSCI: ${(msciReturn*100).toFixed(1)}% | S&P: ${(spReturn*100).toFixed(1)}% | Clean Tech: ${(cleanReturn*100).toFixed(1)}%`;
+            msg.style.color = "var(--accent-gold)";
+        } else {
+            msg.textContent = `🎉 YEAR 5 COMPLETE! Market sim finished. MSCI: ${(msciReturn*100).toFixed(1)}% | S&P: ${(spReturn*100).toFixed(1)}% | Clean Tech: ${(cleanReturn*100).toFixed(1)}%`;
+            msg.style.color = "var(--accent-green)";
+        }
+
+        document.getElementById('year-counter').textContent = `Year: ${marketYear} / 5`;
+        
+        if (marketYear === 5) {
+            document.getElementById('adv-btn').disabled = true;
+            document.getElementById('buy-btn').disabled = true;
+            document.getElementById('toddle-banner').style.display = "block";
+            updateWinnerStamp();
+        }
+
+        updateBrokerPrice();
+        renderPortfolio();
+    }
+
+    function renderPortfolio() {
+        document.getElementById('cash-bal').textContent = `€${userCash.toFixed(2)}`;
+        const tbody = document.getElementById('portfolio-tbody');
+        tbody.innerHTML = '';
+
+        let investedCostTotal = 0;
+        let investedCurrentTotal = 0;
+        let hasHoldings = false;
+
+        for (let key in userPortfolio) {
+            const holding = userPortfolio[key];
+            if (holding.shares > 0) {
+                hasHoldings = true;
+                const purchaseVal = holding.cost;
+                const currentVal = holding.shares * currentPrices[key];
+                const pl = currentVal - purchaseVal;
+                const plPct = purchaseVal > 0 ? (pl / purchaseVal) * 100 : 0;
+
+                investedCostTotal += purchaseVal;
+                investedCurrentTotal += currentVal;
+
+                const tr = document.createElement('tr');
+                const plColor = pl >= 0 ? 'var(--accent-green)' : 'var(--accent-red)';
+                const plSign = pl >= 0 ? '+' : '';
+
+                tr.innerHTML = `
+                    <td><strong>${etfNames[key]}</strong></td>
+                    <td>${holding.shares.toFixed(1)}</td>
+                    <td>€${purchaseVal.toFixed(2)}</td>
+                    <td>€${currentVal.toFixed(2)}</td>
+                    <td style="color:${plColor}; font-weight:bold;">${plSign}€${pl.toFixed(2)} (${plSign}${plPct.toFixed(1)}%)</td>
+                `;
+                tbody.appendChild(tr);
+            }
+        }
+
+        if (!hasHoldings) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">No shares purchased yet.</td></tr>';
+        }
+
+        const netWorth = userCash + investedCurrentTotal;
+        document.getElementById('total-net-worth').textContent = `€${netWorth.toFixed(2)}`;
+
+        const totalPL = investedCurrentTotal - investedCostTotal;
+        const totalPLPct = investedCostTotal > 0 ? (totalPL / investedCostTotal) * 100 : 0;
+        const totalPLColor = totalPL >= 0 ? 'var(--accent-green)' : 'var(--accent-red)';
+        const totalPLSign = totalPL >= 0 ? '+' : '';
+
+        document.getElementById('foot-purchased').textContent = `€${investedCostTotal.toFixed(2)}`;
+        document.getElementById('foot-current').textContent = `€${investedCurrentTotal.toFixed(2)}`;
+        
+        const footPL = document.getElementById('foot-pl');
+        footPL.textContent = `${totalPLSign}€${totalPL.toFixed(2)} (${totalPLSign}${totalPLPct.toFixed(1)}%)`;
+        footPL.style.color = totalPLColor;
+
+        if (marketYear === 5) updateWinnerStamp();
+    }
+
+    function updateWinnerStamp() {
+        const nameInput = document.getElementById('student-name-input').value.trim() || '[Your Name]';
+        
+        let investedCurrentTotal = 0;
+        for (let key in userPortfolio) {
+            investedCurrentTotal += userPortfolio[key].shares * currentPrices[key];
+        }
+        const totalWorth = userCash + investedCurrentTotal;
+        const totalProfit = totalWorth - 1000.00;
+        const totalProfitPct = (totalProfit / 1000.00) * 100;
+        const sign = totalProfit >= 0 ? '+' : '';
+
+        document.getElementById('winner-stamp-display').innerHTML = `
+            Investor: <strong>${nameInput}</strong> | Final Net Worth: <strong>€${totalWorth.toFixed(2)}</strong> | Total Profit: <strong style="color:${totalProfit >= 0 ? 'var(--accent-green)' : 'var(--accent-red)'};">${sign}${totalProfit.toFixed(2)} (${sign}${totalProfitPct.toFixed(1)}%)</strong>
+        `;
+    }
+
+    function resetBroker() {
+        marketYear = 0;
+        userCash = 1000.00;
+        currentPrices = { ...basePrices };
+        userPortfolio = {
+            msci: { shares: 0, cost: 0 },
+            sp500: { shares: 0, cost: 0 },
+            clean: { shares: 0, cost: 0 }
+        };
+        document.getElementById('year-counter').textContent = `Year: 0 / 5`;
+        document.getElementById('adv-btn').disabled = false;
+        document.getElementById('buy-btn').disabled = false;
+        document.getElementById('toddle-banner').style.display = "none";
+        document.getElementById('student-name-input').value = "";
+        document.getElementById('broker-msg').textContent = "Portfolio reset to €1,000 cash balance.";
+        document.getElementById('broker-msg').style.color = "var(--text-light)";
+        renderPortfolio();
+        updateBrokerPrice();
+    }
+
+    window.onload = () => {
+        updateSlide();
+        updateSim();
+        updateBrokerPrice();
+    };
+</script>
+</body>
+</html>
