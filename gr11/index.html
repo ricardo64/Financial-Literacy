@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade 11 — Financial Literacy Course Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --accent: #0d9488;
+      --amber: #d97706;
+      --purple: #6d28d9;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 60px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0d9488 100%);
+      color: white;
+      border-radius: 20px;
+      padding: 40px 36px;
+      margin-bottom: 32px;
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.25);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #e2e8f0;
+      font-size: 1.02rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      background: rgba(15, 23, 42, 0.45);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #f8fafc;
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; padding: 28px 22px; }
+      .hero h1 { font-size: 1.75rem; }
+      .hero-visual { display: none; }
+    }
+
+    /* Section Header */
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-heading span {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Lesson Cards Grid */
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 880px) {
+      .lessons-grid { grid-template-columns: 1fr; }
+    }
+
+    .lesson-card {
+      background: var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 28px -6px rgba(15, 23, 42, 0.14);
+    }
+
+    .card-banner {
+      height: 120px;
+      padding: 18px 20px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .banner-1 { background: linear-gradient(135deg, #2563eb, #0d9488); }
+    .banner-2 { background: linear-gradient(135deg, #d97706, #ea580c); }
+    .banner-3 { background: linear-gradient(135deg, #7c3aed, #2563eb); }
+
+    .lesson-tag {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(4px);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .banner-icon {
+      position: absolute;
+      right: 18px;
+      bottom: 14px;
+      font-size: 2.6rem;
+      opacity: 0.9;
+    }
+
+    .card-body {
+      padding: 22px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-body h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card-body p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .topic-list {
+      list-style: none;
+      margin-bottom: 22px;
+      flex-grow: 1;
+    }
+
+    .topic-list li {
+      font-size: 0.88rem;
+      color: #334155;
+      padding: 5px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topic-list li::before {
+      content: "✓";
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .btn-launch {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: white;
+      transition: opacity 0.2s;
+    }
+
+    .btn-launch:hover { opacity: 0.92; }
+    .btn-1 { background: #1d4ed8; }
+    .btn-2 { background: #c2410c; }
+    .btn-3 { background: #6d28d9; }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="hero-badge">Grade 11 Life Skills • Mr Stevenson</div>
+        <h1>Financial Literacy &amp; Moving Out</h1>
+        <p>A three-part interactive course designed to prepare you for independent living, university budgeting, and real-world financial decisions.</p>
+        <div class="hero-pills">
+          <span class="pill">⏱️ 3 × 50-Minute Lessons</span>
+          <span class="pill">💶 Real-World Costs</span>
+          <span class="pill">📊 Interactive Worksheets</span>
+        </div>
+      </div>
+
+      <!-- Custom Financial Illustration SVG -->
+      <div class="hero-visual">
+        <svg width="240" height="170" viewBox="0 0 240 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="20" width="208" height="130" rx="16" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+          <rect x="34" y="96" width="24" height="36" rx="4" fill="#38bdf8"/>
+          <rect x="70" y="76" width="24" height="56" rx="4" fill="#34d399"/>
+          <rect x="106" y="54" width="24" height="78" rx="4" fill="#fbbf24"/>
+          <rect x="142" y="40" width="24" height="92" rx="4" fill="#f472b6"/>
+          <circle cx="192" cy="56" r="18" fill="#fbbf24"/>
+          <text x="192" y="62" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-weight="800" font-size="18">€</text>
+          <path d="M38 82 L82 62 L118 44 L154 30" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- LESSONS GRID -->
+    <div class="section-heading">
+      <h2>Course Curriculum</h2>
+      <span>Select a lesson to begin</span>
+    </div>
+
+    <div class="lessons-grid">
+      <!-- LESSON 1 -->
+      <article class="lesson-card">
+        <div class="card-banner banner-1">
+          <span class="lesson-tag">Lesson 1 • 50 Mins</span>
+          <span class="banner-icon">🏠</span>
+        </div>
+        <div class="card-body">
+          <h3>Moving Out &amp; Living Costs</h3>
+          <p>Understand the true cost of independence, shared flat rules, and research real student living expenses.</p>
+          <ul class="topic-list">
+            <li>Ongoing vs. One-off Expenses</li>
+            <li>Flat-Sharing Legal &amp; Bill Quiz</li>
+            <li>University City Cost Research</li>
+          </ul>
+          <a href="Lesson-1/index.html" class="btn-launch btn-1">Start Lesson 1 →</a>
+        </div>
+      </article>
+
+      <!-- LESSON 2 -->
+      <article class="lesson-card">
+        <div class="card-banner banner-2">
+          <span class="lesson-tag">Lesson 2 • 50 Mins</span>
+          <span class="banner-icon">📊</span>
+        </div>
+        <div class="card-body">
+          <h3>One-Year University Budget</h3>
+          <p>Take your researched figures from Lesson 1 and build a complete 12-month student cash-flow spreadsheet.</p>
+          <ul class="topic-list">
+            <li>Income vs. Monthly Outgoings</li>
+            <li>Managing Upfront Deposits</li>
+            <li>Spreadsheet Template &amp; Analysis</li>
+          </ul>
+          <a href="Lesson-2/Budget-Spreadsheet.html" class="btn-launch btn-2">Start Lesson 2 →</a>
+        </div>
+      </article>
+
+      <!-- LESSON 3 -->
+      <article class="lesson-card">
+        <div class="card-banner banner-3">
+          <span class="lesson-tag">Lesson 3 • 50 Mins</span>
+          <span class="banner-icon">🎯</span>
+        </div>
+        <div class="card-body">
+          <h3>Financial Decisions &amp; Scenarios</h3>
+          <p>Apply your financial knowledge to unexpected emergencies, contracts, and smart money habits.</p>
+          <ul class="topic-list">
+            <li>Handling Unexpected Expenses</li>
+            <li>Contracts, Insurance &amp; Savings</li>
+            <li>Course Wrap-Up &amp; Reflection</li>
+          </ul>
+          <a href="Lesson-3/index.html" class="btn-launch btn-3">Start Lesson 3 →</a>
+        </div>
+      </article>
+    </div>
+
+    <footer>
+      Grade 11 Financial Literacy Course • Built for Classroom &amp; Independent Study
+    </footer>
+  </div>
+
+</body>
+</html>
