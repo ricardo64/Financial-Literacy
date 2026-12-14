@@ -349,6 +349,8 @@
     .btn-primary:hover { background: #1d4ed8; }
     .btn-teal { background: var(--teal); color: white; }
     .btn-teal:hover { background: #0f766e; }
+    .btn-success { background: var(--success); color: white; }
+    .btn-success:hover { background: #15803d; }
     .btn-secondary { background: #e2e8f0; color: #334155; }
     .btn-secondary:hover { background: #cbd5e1; }
 
@@ -525,14 +527,14 @@
     .expense-name { font-weight: 600; color: #334155; font-size: 0.94rem; }
 
     /* ================= TASK 3 STYLES ================= */
-    .form-group {
+    .form-group-3 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.2fr 1fr 1fr;
       gap: 16px;
       margin-bottom: 18px;
     }
 
-    @media (max-width: 600px) { .form-group { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .form-group-3 { grid-template-columns: 1fr; } }
 
     label.field-label {
       display: block;
@@ -659,12 +661,29 @@
     .tag-ongoing { background: #dcfce7; color: #15803d; }
 
     .next-step-box {
-      background: #eff6ff;
-      border: 2px solid #93c5fd;
-      border-left: 6px solid var(--primary);
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-left: 6px solid var(--success);
       padding: 18px 20px;
       border-radius: 12px;
       margin-bottom: 20px;
+    }
+
+    .score-pill-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    .score-pill {
+      background: white;
+      border: 1px solid #bbf7d0;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #14532d;
     }
 
     .export-toolbar {
@@ -873,19 +892,23 @@
   <!-- ================= TAB 3: TASK 3 ================= -->
   <div id="tab-task3" class="tab-panel">
     <div class="instructions">
-      <strong>Goal:</strong> Research cost-of-living information for your intended study location to build your <strong>Lesson 1 Budget Plan</strong>. Click a country link below to find specific numbers, then fill in your estimated costs. <em>Your progress saves automatically in this browser.</em>
+      <strong>Goal:</strong> Research cost-of-living information for your intended study location to build your <strong>Lesson 1 Budget Plan</strong>. Enter your name, click a country link below to find specific numbers, and fill in your estimated costs. <em>Your progress saves automatically in this browser.</em>
     </div>
 
     <div class="section-card">
-      <h2>Step 1: Target Destination &amp; Cost of Living Links</h2>
-      <div class="form-group">
+      <h2>Step 1: Student Details &amp; Target Destination</h2>
+      <div class="form-group-3">
+        <div>
+          <label class="field-label" for="t3-student-name">Student Full Name:</label>
+          <input type="text" id="t3-student-name" placeholder="Type your full name..." oninput="t3AutoSave()">
+        </div>
         <div>
           <label class="field-label" for="t3-country">Target Study Country:</label>
-          <input type="text" id="t3-country" placeholder="e.g. Germany, UK, Netherlands, USA" oninput="t3AutoSave()">
+          <input type="text" id="t3-country" placeholder="e.g. Germany, UK, Netherlands" oninput="t3AutoSave()">
         </div>
         <div>
           <label class="field-label" for="t3-city">Target City / University Town:</label>
-          <input type="text" id="t3-city" placeholder="e.g. Munich, Berlin, London, Amsterdam" oninput="t3AutoSave()">
+          <input type="text" id="t3-city" placeholder="e.g. Munich, Berlin, London" oninput="t3AutoSave()">
         </div>
       </div>
 
@@ -941,16 +964,22 @@
       <button class="btn btn-secondary" onclick="t3ClearSaved()">Clear Saved Data</button>
       <div class="btn-group">
         <span class="save-status" id="t3-save-status"></span>
-        <button class="btn btn-primary" onclick="t3GenerateBudgetList()">Generate My Lesson 1 Budget Plan</button>
+        <button class="btn btn-primary" onclick="t3GenerateBudgetList()">Generate My Lesson 1 Summary &amp; Budget Plan</button>
       </div>
     </div>
 
     <div class="results-panel" id="t3-results-panel">
       <div class="next-step-box">
-        <h3 style="margin:0 0 6px 0; color:#1e3a8a;">📋 Complete &amp; Save Your Lesson 1 Budget Plan</h3>
-        <p style="margin:0; font-size:0.94rem;">Download your budget plan below as a <strong>CSV file</strong> to upload to Toddle, or <strong>copy the table</strong> so you can paste these exact figures straight into your budget spreadsheet in <strong>Lesson 2</strong>.</p>
+        <h3 style="margin:0 0 6px 0; color:#14532d;">📋 Complete &amp; Submit Your Lesson 1 Summary Report</h3>
+        <p style="margin:0; font-size:0.94rem; color:#166534;">
+          Download your <strong>Full Summary Report (.txt)</strong> below to upload to Toddle (includes your name, Task 1 &amp; 2 scores, your researched budget table, and your reflection), or use the <strong>CSV / Copy Table</strong> buttons for your Lesson 2 spreadsheet.
+        </p>
+
+        <div class="score-pill-row" id="t3-score-pills"></div>
+
         <div class="export-toolbar">
-          <button class="btn btn-primary" onclick="t3DownloadCSV()">⬇️ Download CSV (For Toddle &amp; Sheets)</button>
+          <button class="btn btn-success" onclick="t3DownloadSummaryTXT()">⬇️ Download Full Summary Report (.txt for Toddle)</button>
+          <button class="btn btn-primary" onclick="t3DownloadCSV()">⬇️ Download Budget CSV</button>
           <button class="btn btn-teal" id="t3-copy-btn" onclick="t3CopyForSheets()">📋 Copy Table for Spreadsheet</button>
         </div>
       </div>
@@ -987,6 +1016,11 @@
 </div>
 
 <script>
+  /* ================= SCORE TRACKING STATE ================= */
+  let t1LatestScore = null;
+  let t2LatestScore = null;
+  let t2ExpenseStrategies = [];
+
   /* ================= TAB SWITCHING ================= */
   function switchTab(tabName, btnElement) {
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -1030,6 +1064,7 @@
     document.getElementById('t1-ongoing').innerHTML = '';
     document.getElementById('t1-oneoff').innerHTML = '';
     document.getElementById('t1-results').style.display = 'none';
+    t1LatestScore = null;
 
     t1ItemsData.forEach(item => {
       const card = document.createElement('div');
@@ -1123,8 +1158,11 @@
     });
 
     const pct = Math.round((score / t1ItemsData.length) * 100);
+    t1LatestScore = `${score} / ${t1ItemsData.length} (${pct}%)`;
+    t3AutoSave();
+
     const scoreText = document.getElementById('t1-score-text');
-    scoreText.textContent = `Score: ${score} / ${t1ItemsData.length} (${pct}%)`;
+    scoreText.textContent = `Score: ${t1LatestScore}`;
     scoreText.style.color = pct >= 70 ? 'var(--success)' : 'var(--error)';
 
     const res = document.getElementById('t1-results');
@@ -1132,7 +1170,7 @@
     res.scrollIntoView({ behavior: 'smooth' });
   }
 
-  function t1Reset() { t1Init(); }
+  function t1Reset() { t1Init(); t3AutoSave(); }
 
   /* ================= TASK 2 LOGIC ================= */
   const t2QuizData = [
@@ -1290,12 +1328,16 @@
     });
 
     const pct = Math.round((score / t2QuizData.length) * 100);
+    t2LatestScore = `${score} / ${t2QuizData.length} (${pct}%)`;
+
     const quizScoreDiv = document.getElementById('t2-quiz-score');
-    quizScoreDiv.textContent = `Score: ${score} / ${t2QuizData.length} (${pct}%)`;
+    quizScoreDiv.textContent = `Score: ${t2LatestScore}`;
     quizScoreDiv.style.color = pct >= 75 ? 'var(--success)' : 'var(--error)';
 
     const summaryDiv = document.getElementById('t2-expenses-summary');
     summaryDiv.innerHTML = '';
+    t2ExpenseStrategies = [];
+
     t2DefaultExpenses.forEach((item, index) => {
       let name = item.startsWith("Custom Item")
         ? (document.getElementById(`t2-exp-name-${index}`).value || item)
@@ -1303,12 +1345,18 @@
       const strat = document.getElementById(`t2-exp-strategy-${index}`).value;
       const reason = document.getElementById(`t2-exp-reason-${index}`).value || "No justification provided.";
 
+      if (!item.startsWith("Custom Item") || document.getElementById(`t2-exp-name-${index}`).value) {
+        t2ExpenseStrategies.push({ name, strat, reason });
+      }
+
       const row = document.createElement('div');
       row.style.padding = '8px 0';
       row.style.borderBottom = '1px solid #e2e8f0';
       row.innerHTML = `<strong>${name}</strong> — <span style="color:var(--primary); font-weight:600;">${strat}</span><br><em>Reason: ${reason}</em>`;
       summaryDiv.appendChild(row);
     });
+
+    t3AutoSave();
 
     const panel = document.getElementById('t2-results-panel');
     panel.style.display = 'block';
@@ -1318,11 +1366,14 @@
   function t2Reset() {
     t2RenderQuiz();
     t2RenderExpenses();
+    t2LatestScore = null;
+    t2ExpenseStrategies = [];
+    t3AutoSave();
     document.getElementById('t2-results-panel').style.display = 'none';
   }
 
   /* ================= TASK 3 LOGIC & EXPORT ================= */
-  const t3StorageKey = 'gr11_lesson1_budget_plan_v1';
+  const t3StorageKey = 'gr11_lesson1_budget_plan_v2';
   let t3CurrentRows = [];
 
   const t3ItemsData = [
@@ -1378,9 +1429,13 @@
 
   function t3AutoSave() {
     const data = {
+      studentName: document.getElementById('t3-student-name').value,
       country: document.getElementById('t3-country').value,
       city: document.getElementById('t3-city').value,
       notes: document.getElementById('t3-accuracy-notes').value,
+      t1Score: t1LatestScore,
+      t2Score: t2LatestScore,
+      t2Strategies: t2ExpenseStrategies,
       items: {}
     };
     t3ItemsData.forEach(item => {
@@ -1403,9 +1458,13 @@
       const raw = localStorage.getItem(t3StorageKey);
       if (!raw) return;
       const data = JSON.parse(raw);
+      if (data.studentName) document.getElementById('t3-student-name').value = data.studentName;
       if (data.country) document.getElementById('t3-country').value = data.country;
       if (data.city) document.getElementById('t3-city').value = data.city;
       if (data.notes) document.getElementById('t3-accuracy-notes').value = data.notes;
+      if (data.t1Score) t1LatestScore = data.t1Score;
+      if (data.t2Score) t2LatestScore = data.t2Score;
+      if (data.t2Strategies) t2ExpenseStrategies = data.t2Strategies;
       if (data.items) {
         t3ItemsData.forEach(item => {
           const saved = data.items[item.id];
@@ -1424,6 +1483,7 @@
   function t3ClearSaved() {
     if (!confirm('Clear all your researched budget figures?')) return;
     localStorage.removeItem(t3StorageKey);
+    document.getElementById('t3-student-name').value = '';
     document.getElementById('t3-country').value = '';
     document.getElementById('t3-city').value = '';
     document.getElementById('t3-accuracy-notes').value = '';
@@ -1461,9 +1521,70 @@
       }
     });
 
+    const studentName = document.getElementById('t3-student-name').value.trim() || 'Not entered yet';
+    const pillsDiv = document.getElementById('t3-score-pills');
+    pillsDiv.innerHTML = `
+      <span class="score-pill">👤 Student: ${studentName}</span>
+      <span class="score-pill">🗂️ Task 1 Sorting: ${t1LatestScore || 'Not submitted yet'}</span>
+      <span class="score-pill">🏠 Task 2 Quiz: ${t2LatestScore || 'Not submitted yet'}</span>
+      <span class="score-pill">📊 Budget Items: ${t3CurrentRows.length} researched</span>
+    `;
+
     const panel = document.getElementById('t3-results-panel');
     panel.style.display = 'block';
     panel.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function t3DownloadSummaryTXT() {
+    const studentName = document.getElementById('t3-student-name').value.trim() || 'Student_Name_Not_Entered';
+    const country = document.getElementById('t3-country').value.trim() || 'Unspecified';
+    const city = document.getElementById('t3-city').value.trim() || 'Unspecified';
+    const reflection = document.getElementById('t3-accuracy-notes').value.trim() || '(No reflection entered)';
+
+    const lines = [
+      'GRADE 11 FINANCIAL LITERACY — LESSON 1 (MOVING OUT & LIVING COSTS)',
+      `Student Name:         ${studentName}`,
+      `Target Study Country: ${country}`,
+      `Target Study City:    ${city}`,
+      '========================================================================',
+      '1. ACTIVITY SCORES & FLAT-SHARING STRATEGY:',
+      `• Task 1 (Ongoing vs. One-Off Costs): ${t1LatestScore || 'Not submitted'}`,
+      `• Task 2 (Living Arrangements Quiz):  ${t2LatestScore || 'Not submitted'}`
+    ];
+
+    if (t2ExpenseStrategies.length > 0) {
+      lines.push('• Task 2 Shared Expenses Decisions:');
+      t2ExpenseStrategies.forEach(s => {
+        lines.push(`   - ${s.name}: ${s.strat} (Reason: ${s.reason})`);
+      });
+    }
+
+    lines.push(
+      '========================================================================',
+      `2. LESSON 1 BUDGET PLAN RESEARCH (${t3CurrentRows.length} ITEMS):`
+    );
+
+    if (t3CurrentRows.length === 0) {
+      lines.push('(No budget items entered yet)');
+    } else {
+      t3CurrentRows.forEach(r => {
+        lines.push(`• ${r.itemName} [${r.costType} | ${r.freqVal}]: ${r.costVal} — Notes: ${r.noteVal}`);
+      });
+    }
+
+    lines.push(
+      '========================================================================',
+      '3. DEEPER RESEARCH & WEBSITE ACCURACY REFLECTION:',
+      reflection
+    );
+
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Lesson1_Summary_${studentName.replace(/\s+/g, '_')}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   function t3DownloadCSV() {
