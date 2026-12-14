@@ -1,231 +1,651 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task 4 - 1-Year University Budget Spreadsheet</title>
-    <style>
-        :root {
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text: #1e293b;
-            --border: #cbd5e1;
-            --success: #16a34a;
-            --success-hover: #15803d;
-            --sheets: #0f9d58;
-            --sheets-hover: #0b8043;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade 11 — Lesson 2: 1-Year University Budget Spreadsheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #d97706;
+      --primary-dark: #9a3412;
+      --blue: #2563eb;
+      --teal: #0d9488;
+      --success: #16a34a;
+      --success-hover: #15803d;
+      --sheets: #0f9d58;
+      --sheets-hover: #0b8043;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            margin: 0;
-            padding: 24px;
-        }
+    * { box-sizing: border-box; }
 
-        .container {
-            max-width: 850px;
-            margin: 0 auto;
-        }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      margin: 0;
+      padding: 20px 16px 60px;
+    }
 
-        header {
-            background: var(--card-bg);
-            padding: 28px;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            margin-bottom: 24px;
-        }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
 
-        h1 { margin: 0 0 8px 0; color: #0f172a; font-size: 1.8rem; }
-        p { margin: 0; color: #64748b; }
+    /* Top Breadcrumb Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
 
-        .download-card {
-            background: #eff6ff;
-            border: 2px solid #bfdbfe;
-            padding: 28px 24px;
-            border-radius: 12px;
-            text-align: center;
-            margin-bottom: 24px;
-        }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.92rem;
+      background: white;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
 
-        .download-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            margin-top: 16px;
-        }
+    .back-link:hover {
+      background: #fffbeb;
+      border-color: var(--primary);
+    }
 
-        .btn-option {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 18px;
-            border-radius: 10px;
-            text-decoration: none;
-            color: white;
-            font-weight: bold;
-            font-size: 1rem;
-            transition: transform 0.15s ease, background 0.2s ease;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
+    .lesson-pill {
+      background: #fef3c7;
+      color: #9a3412;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
 
-        .btn-excel {
-            background: var(--success);
-        }
+    /* Colorful Hero Banner (Matches Lesson 2 Card in Hub) */
+    .lesson-hero {
+      background: linear-gradient(135deg, #9a3412 0%, #d97706 55%, #ea580c 100%);
+      color: white;
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px -5px rgba(154, 52, 18, 0.28);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
 
-        .btn-excel:hover {
-            background: var(--success-hover);
-            transform: translateY(-2px);
-        }
+    .lesson-hero h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.95rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
 
-        .btn-sheets {
-            background: var(--sheets);
-        }
+    .lesson-hero p {
+      margin: 0;
+      color: #fef3c7;
+      font-size: 1rem;
+    }
 
-        .btn-sheets:hover {
-            background: var(--sheets-hover);
-            transform: translateY(-2px);
-        }
+    .hero-illustration {
+      display: flex;
+      justify-content: center;
+    }
 
-        .btn-subtitle {
-            font-size: 0.8rem;
-            font-weight: normal;
-            opacity: 0.9;
-            margin-top: 4px;
-        }
+    @media (max-width: 760px) {
+      .lesson-hero { grid-template-columns: 1fr; padding: 24px 20px; }
+      .lesson-hero h1 { font-size: 1.55rem; }
+      .hero-illustration { display: none; }
+    }
 
-        .section-card {
-            background: var(--card-bg);
-            padding: 24px;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            margin-bottom: 24px;
-        }
+    /* Section Cards */
+    .section-card {
+      background: var(--card-bg);
+      padding: 26px;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
 
-        .section-card h2 {
-            margin-top: 0;
-            font-size: 1.3rem;
-            color: #0f172a;
-            border-bottom: 2px solid var(--bg);
-            padding-bottom: 12px;
-        }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #f1f5f9;
+    }
 
-        ol {
-            padding-left: 20px;
-            margin: 0;
-        }
+    .step-badge {
+      background: linear-gradient(135deg, #d97706, #ea580c);
+      color: white;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
 
-        li {
-            margin-bottom: 16px;
-            color: #334155;
-        }
+    .step-badge.blue { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+    .step-badge.teal { background: linear-gradient(135deg, #0f766e, #0d9488); }
 
-        .tip-box {
-            background: #fef3c7;
-            border-left: 4px solid #f59e0b;
-            padding: 12px 16px;
-            border-radius: 0 8px 8px 0;
-            font-size: 0.9rem;
-            color: #78350f;
-            margin-top: 12px;
-        }
+    .step-header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: var(--text);
+    }
 
-        .checklist {
-            list-style: none;
-            padding: 0;
-        }
+    /* Retrieve Options Grid */
+    .retrieve-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
 
-        .checklist li {
-            position: relative;
-            padding-left: 30px;
-            margin-bottom: 10px;
-        }
+    @media (max-width: 780px) {
+      .retrieve-grid { grid-template-columns: 1fr; }
+    }
 
-        .checklist li::before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            top: 0;
-            color: var(--success);
-            font-weight: bold;
-            font-size: 1.1rem;
-        }
+    .retrieve-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 4px solid var(--blue);
+    }
 
-        @media (max-width: 600px) {
-            .download-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    .retrieve-box.csv { border-top-color: var(--teal); }
+    .retrieve-box.quick { border-top-color: var(--primary); }
+
+    .retrieve-box h3 {
+      margin: 0 0 6px 0;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .retrieve-box p {
+      margin: 0 0 14px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .mini-btn {
+      display: inline-block;
+      text-align: center;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .mini-btn.blue { background: #dbeafe; color: #1e40af; }
+    .mini-btn.blue:hover { background: #bfdbfe; }
+    .mini-btn.amber { background: #fef3c7; color: #9a3412; }
+    .mini-btn.amber:hover { background: #fde68a; }
+
+    /* Saved Data Preview Drawer */
+    .saved-drawer {
+      display: none;
+      margin-top: 18px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .saved-drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .table-responsive { overflow-x: auto; }
+
+    table.preview-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    table.preview-table th, table.preview-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    table.preview-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    /* Download / Template Buttons */
+    .template-banner {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #fcd34d;
+      padding: 24px;
+      border-radius: 14px;
+      margin-top: 12px;
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .download-grid { grid-template-columns: 1fr; }
+    }
+
+    .btn-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: white;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      text-align: center;
+    }
+
+    .btn-sheets { background: var(--sheets); }
+    .btn-sheets:hover { background: var(--sheets-hover); transform: translateY(-2px); }
+
+    .btn-excel { background: var(--success); }
+    .btn-excel:hover { background: var(--success-hover); transform: translateY(-2px); }
+
+    .btn-subtitle {
+      font-size: 0.82rem;
+      font-weight: 500;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    /* Instructions List */
+    ol.steps-list {
+      padding-left: 22px;
+      margin: 0;
+    }
+
+    ol.steps-list li {
+      margin-bottom: 14px;
+      color: #334155;
+      font-size: 0.96rem;
+    }
+
+    .tip-box {
+      background: #eff6ff;
+      border-left: 4px solid var(--blue);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.92rem;
+      color: #1e3a8a;
+      margin-top: 16px;
+    }
+
+    /* Interactive Checklist */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .checklist li:hover { background: #f0fdf4; }
+
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .checklist li.checked {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #14532d;
+    }
+  </style>
 </head>
 <body>
 
 <div class="container">
-    <header>
-        <h1>Task 4: 1-Year University Budget Spreadsheet</h1>
-        <p>Grade 11 Life Skills — Money Management & Financial Planning (2028)</p>
-    </header>
+  <!-- TOP NAVIGATION -->
+  <div class="top-bar">
+    <a href="../index.html" class="back-link">← All Grade 11 Lessons</a>
+    <span class="lesson-pill">Lesson 2 of 3 • 50 Minutes</span>
+  </div>
 
-    <!-- DOWNLOAD & FORMAT OPTIONS STEP -->
-    <div class="download-card">
-        <h2 style="margin-top:0; color:#1e3a8a;">Step 1: Choose Your Preferred Format</h2>
-        <p style="color:#334155;">Select how you would like to open your 2-tab budget planning template:</p>
-        
-        <div class="download-grid">
-            <!-- EXCEL DIRECT DOWNLOAD -->
-            <a href="One_Year_University_Budget_Template.xlsx" download="One_Year_University_Budget_Template.xlsx" class="btn-option btn-excel">
-                <span>📊 Download Microsoft Excel</span>
-                <span class="btn-subtitle">Saves .xlsx file directly to your device</span>
-            </a>
+  <!-- HERO HEADER -->
+  <header class="lesson-hero">
+    <div>
+      <h1>1-Year University Budget Spreadsheet</h1>
+      <p>Turn your Lesson 1 cost research into a working 12-month student cash-flow spreadsheet and balance your annual budget.</p>
+    </div>
+    <div class="hero-illustration">
+      <svg width="210" height="140" viewBox="0 0 210 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="16" width="182" height="108" rx="14" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+        <!-- Spreadsheet Grid -->
+        <rect x="30" y="34" width="90" height="72" rx="6" fill="#ffffff" fill-opacity="0.92"/>
+        <line x1="30" y1="52" x2="120" y2="52" stroke="#d97706" stroke-width="2"/>
+        <line x1="30" y1="70" x2="120" y2="70" stroke="#cbd5e1" stroke-width="1.5"/>
+        <line x1="30" y1="88" x2="120" y2="88" stroke="#cbd5e1" stroke-width="1.5"/>
+        <line x1="68" y1="34" x2="68" y2="106" stroke="#cbd5e1" stroke-width="1.5"/>
+        <!-- Surplus Green Check Badge -->
+        <circle cx="156" cy="70" r="26" fill="#22c55e" stroke="#ffffff" stroke-width="3"/>
+        <path d="M145 70 L153 78 L168 62" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </header>
 
-            <!-- GOOGLE SHEETS COPY LINK -->
-            <a href="https://docs.google.com/spreadsheets/d/1gshlkB9XtojAwCf8fIN8ZTf6dyQ_Nho0st6IfW_ZGxU/copy" target="_blank" class="btn-option btn-sheets">
-                <span>🟢 Open in Google Sheets</span>
-                <span class="btn-subtitle">Creates a copy directly in your Google Drive</span>
-            </a>
+  <!-- ================= STEP 1: RETRIEVE LESSON 1 SUMMARY ================= -->
+  <section class="section-card">
+    <div class="step-header">
+      <span class="step-badge blue">Step 1</span>
+      <h2>Retrieve Your Lesson 1 Budget Plan</h2>
+    </div>
+    <p style="margin:0; color:var(--muted); font-size:0.95rem;">You will need the researched figures from <strong>Lesson 1 (Task 3)</strong> to fill in today's spreadsheet. Use whichever retrieval method works best on your device:</p>
+
+    <div class="retrieve-grid">
+      <!-- Option A: Quick Browser Restore -->
+      <div class="retrieve-box quick">
+        <div>
+          <h3>Option A: Quick View Here</h3>
+          <p>If you are using the same laptop and browser as Lesson 1, view and copy your saved numbers right here.</p>
         </div>
-    </div>
+        <button class="mini-btn amber" onclick="toggleSavedPreview()">📂 View My Saved Table</button>
+      </div>
 
-    <!-- INSTRUCTIONS STEP -->
-    <div class="section-card">
-        <h2>Step 2: How to Complete Your Budget</h2>
-        <ol>
-            <li>
-                <strong>Open the Template:</strong> Launch your copied file in <strong>Google Sheets</strong> or open the downloaded file in <strong>Microsoft Excel</strong>.
-            </li>
-            <li>
-                <strong>Open Your Task 3 Screenshot:</strong> Have your Task 3 research summary screenshot open next to your spreadsheet window.
-            </li>
-            <li>
-                <strong>Populate Tab 1 (<em>Student Worksheet</em>):</strong> Enter your researched costs into the payment amount boxes. Watch your 1-Year totals calculate automatically!
-            </li>
-            <li>
-                <strong>Balance Your Budget:</strong> Adjust your funding/income sources until your <strong>Net Annual Position</strong> turns <span style="color:var(--success); font-weight:bold;">GREEN (Surplus)</span>.
-            </li>
-        </ol>
-
-        <div class="tip-box">
-            💡 <strong>Need help or stuck on numbers?</strong> Click on <strong>Tab 2 (<em>Worked Example</em>)</strong> at the bottom of your spreadsheet to see a completed benchmark budget for a student studying in Germany!
+      <!-- Option B: Reopen Lesson 1 -->
+      <div class="retrieve-box">
+        <div>
+          <h3>Option B: Reopen Lesson 1</h3>
+          <p>Open <strong>Lesson 1 → Step 4 (Budget Plan Research)</strong> in a new tab and click <em>Generate My Lesson 1 Budget Plan</em>.</p>
         </div>
+        <a href="../Lesson-1/index.html" target="_blank" class="mini-btn blue">Open Lesson 1 ↗</a>
+      </div>
+
+      <!-- Option C: Toddle CSV -->
+      <div class="retrieve-box csv">
+        <div>
+          <h3>Option C: Your Toddle CSV</h3>
+          <p>Switched laptops or browsers? Download the <strong>Lesson1_Budget_Plan.csv</strong> file you submitted on Toddle and open it alongside your template.</p>
+        </div>
+        <span style="font-size:0.82rem; font-weight:600; color:#0f766e;">✓ Saved in your Toddle submission</span>
+      </div>
     </div>
 
-    <!-- SUBMISSION CHECKLIST -->
-    <div class="section-card">
-        <h2>Step 3: Toddle Submission Checklist</h2>
-        <p style="color:#64748b; font-size:0.9rem; margin-bottom:12px;">Before submitting your finished spreadsheet on Toddle, ensure you have checked:</p>
-        <ul class="checklist">
-            <li>All your Task 3 expense categories are transferred into <strong>Tab 1</strong>.</li>
-            <li>Your monthly vs. one-off payment frequencies are set correctly.</li>
-            <li>Your <strong>Net Position</strong> cell turns green, showing a positive annual balance.</li>
-            <li>You have saved or exported your completed spreadsheet and attached it to Toddle.</li>
-        </ul>
+    <!-- Auto-Restored Data Drawer -->
+    <div class="saved-drawer" id="saved-drawer">
+      <div class="saved-drawer-header">
+        <div>
+          <strong id="saved-destination" style="color:#9a3412;">Your Lesson 1 Researched Costs</strong>
+          <div style="font-size:0.84rem; color:#78350f;" id="saved-notes-display"></div>
+        </div>
+        <button class="mini-btn amber" id="copy-saved-btn" onclick="copySavedTable()" style="display:none;">📋 Copy Table for Spreadsheet</button>
+      </div>
+      <div id="saved-table-container"></div>
     </div>
+  </section>
+
+  <!-- ================= STEP 2: OPEN BUDGET TEMPLATE ================= -->
+  <section class="section-card">
+    <div class="step-header">
+      <span class="step-badge">Step 2</span>
+      <h2>Choose Your Spreadsheet Template</h2>
+    </div>
+    <p style="margin:0; color:var(--muted); font-size:0.95rem;">Open your 2-tab <strong>One-Year University Budget Template</strong> in Google Sheets (recommended) or Microsoft Excel:</p>
+
+    <div class="template-banner">
+      <div class="download-grid" style="margin-top:0;">
+        <!-- GOOGLE SHEETS COPY LINK -->
+        <a href="https://docs.google.com/spreadsheets/d/1gshlkB9XtojAwCf8fIN8ZTf6dyQ_Nho0st6IfW_ZGxU/copy" target="_blank" class="btn-option btn-sheets">
+          <span>🟢 Open in Google Sheets</span>
+          <span class="btn-subtitle">Creates a personal copy in your Google Drive</span>
+        </a>
+
+        <!-- EXCEL DIRECT DOWNLOAD -->
+        <a href="One_Year_University_Budget_Template.xlsx" download="One_Year_University_Budget_Template.xlsx" class="btn-option btn-excel">
+          <span>📊 Download Microsoft Excel</span>
+          <span class="btn-subtitle">Saves .xlsx template directly to your device</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STEP 3: INSTRUCTIONS ================= -->
+  <section class="section-card">
+    <div class="step-header">
+      <span class="step-badge teal">Step 3</span>
+      <h2>Build &amp; Balance Your 1-Year Budget</h2>
+    </div>
+    <ol class="steps-list">
+      <li>
+        <strong>Place Your Data Side-by-Side:</strong> Have your Lesson 1 Budget Plan (either from the preview above, Lesson 1 tab, or your CSV file) open next to your spreadsheet window.
+      </li>
+      <li>
+        <strong>Populate Tab 1 (<em>Student Worksheet</em>):</strong> Enter your researched costs and choose the matching payment frequency (<em>Monthly</em>, <em>Term/Semester</em>, or <em>One-off</em>). Watch your 1-Year totals calculate automatically!
+      </li>
+      <li>
+        <strong>Check Your Upfront Cash Needs:</strong> Pay special attention to one-off costs like your rental deposit (<em>Kaution</em>), furniture, and travel before your first monthly income arrives.
+      </li>
+      <li>
+        <strong>Balance Your Annual Budget:</strong> Adjust realistic funding/income sources (family support, part-time student job, savings, BAföG/scholarships) until your <strong>Net Annual Position</strong> turns <span style="color:var(--success); font-weight:700;">GREEN (Surplus)</span>.
+      </li>
+    </ol>
+
+    <div class="tip-box">
+      💡 <strong>Need help or want to check a realistic example?</strong> Click on <strong>Tab 2 (<em>Worked Example</em>)</strong> at the bottom of your spreadsheet to see a completed benchmark budget for a student studying in Germany!
+    </div>
+  </section>
+
+  <!-- ================= STEP 4: SUBMISSION CHECKLIST ================= -->
+  <section class="section-card">
+    <div class="step-header">
+      <span class="step-badge" style="background:#16a34a;">Step 4</span>
+      <h2>Toddle Submission Checklist</h2>
+    </div>
+    <p style="color:var(--muted); font-size:0.92rem; margin:0 0 14px 0;">Tick off each item before uploading your completed spreadsheet to Toddle:</p>
+    <ul class="checklist" id="submission-checklist">
+      <li onclick="toggleCheck(this)">
+        <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement)">
+        <span>All researched expense categories from my <strong>Lesson 1 Budget Plan</strong> are entered into <strong>Tab 1 (Student Worksheet)</strong>.</span>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement)">
+        <span>Monthly, semester/term, and one-off payment frequencies are selected accurately.</span>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement)">
+        <span>Realistic income/funding sources are included and my <strong>Net Position</strong> cell turns <strong>GREEN</strong>, showing a positive annual balance.</span>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement)">
+        <span>I have exported/saved my completed spreadsheet (as <code>.xlsx</code> or PDF/Google Drive link) and submitted it on Toddle.</span>
+      </li>
+    </ul>
+  </section>
 </div>
 
+<script>
+  const t3StorageKey = 'gr11_lesson1_budget_plan_v1';
+  let restoredRows = [];
+
+  const itemNamesMap = {
+    fees: "University Fees",
+    rent: "Rent (Accommodation)",
+    kaution: "Rental Deposit (Kaution)",
+    groceries: "Groceries & Food",
+    health: "Health & Medical Insurance",
+    transport: "Transportation",
+    utilities: "Utilities (Electricity, Water, Heating)",
+    internet: "Internet & Mobile Phone",
+    insurance: "Contents Insurance (Hausrat)",
+    furniture: "Furniture & Homewares",
+    removal: "Moving Costs & Removalists",
+    personal: "Personal & Subscriptions",
+    travel: "Travel & Trips Home",
+    debt: "Debt Repayment / Loan Fees",
+    pets: "Pets & Care"
+  };
+
+  function toggleSavedPreview() {
+    const drawer = document.getElementById('saved-drawer');
+    if (drawer.style.display === 'block') {
+      drawer.style.display = 'none';
+      return;
+    }
+
+    drawer.style.display = 'block';
+    const container = document.getElementById('saved-table-container');
+    const copyBtn = document.getElementById('copy-saved-btn');
+    restoredRows = [];
+
+    try {
+      const raw = localStorage.getItem(t3StorageKey);
+      if (!raw) {
+        document.getElementById('saved-destination').textContent = 'No Auto-Saved Browser Data Found';
+        document.getElementById('saved-notes-display').textContent = '';
+        copyBtn.style.display = 'none';
+        container.innerHTML = `<p style="margin:0; font-size:0.9rem; color:#78350f;">No saved Lesson 1 table was found in this browser (this happens if you switched laptops, used Incognito mode, or haven't filled out Task 3 yet). Please open the <strong>Lesson1_Budget_Plan.csv</strong> file you uploaded to Toddle instead!</p>`;
+        return;
+      }
+
+      const data = JSON.parse(raw);
+      const dest = [data.city, data.country].filter(Boolean).join(', ') || 'Your Target Destination';
+      document.getElementById('saved-destination').textContent = `Lesson 1 Budget Plan — ${dest}`;
+      document.getElementById('saved-notes-display').textContent = data.notes ? `Notes: ${data.notes}` : '';
+
+      if (data.items) {
+        Object.keys(data.items).forEach(id => {
+          const entry = data.items[id];
+          const name = itemNamesMap[id] || entry.customName || id;
+          if ((entry.cost && entry.cost.trim() !== '') || (entry.note && entry.note.trim() !== '')) {
+            restoredRows.push({
+              name: name,
+              type: entry.type || 'Ongoing',
+              cost: entry.cost || '0',
+              freq: entry.freq || '',
+              note: entry.note || ''
+            });
+          }
+        });
+      }
+
+      if (restoredRows.length === 0) {
+        copyBtn.style.display = 'none';
+        container.innerHTML = `<p style="margin:0; font-size:0.9rem; color:#78350f;">Your saved Lesson 1 form is currently empty. Open <strong>Lesson 1</strong> to enter your costs, or check your <strong>Toddle CSV</strong> upload.</p>`;
+        return;
+      }
+
+      copyBtn.style.display = 'inline-block';
+      let rowsHtml = restoredRows.map(r => `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td>${r.type}</td>
+          <td>${r.cost}</td>
+          <td>${r.freq}</td>
+          <td>${r.note}</td>
+        </tr>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="table-responsive">
+          <table class="preview-table">
+            <thead>
+              <tr>
+                <th>Item Name</th>
+                <th>Type</th>
+                <th>Est. Amount</th>
+                <th>Frequency</th>
+                <th>Details / Notes</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    } catch (e) {
+      container.innerHTML = `<p style="margin:0; font-size:0.9rem; color:#78350f;">Unable to read browser storage. Please use your downloaded CSV from Toddle.</p>`;
+    }
+  }
+
+  function copySavedTable() {
+    if (!restoredRows.length) return;
+    const header = ['Item Name', 'Cost Type', 'Estimated Amount', 'Frequency', 'Details & Provider Notes'].join('\t');
+    const body = restoredRows.map(r => [r.name, r.type, r.cost, r.freq, r.note].join('\t')).join('\n');
+    navigator.clipboard.writeText(header + '\n' + body).then(() => {
+      const btn = document.getElementById('copy-saved-btn');
+      const orig = btn.textContent;
+      btn.textContent = '✓ Copied to Clipboard!';
+      setTimeout(() => { btn.textContent = orig; }, 2500);
+    });
+  }
+
+  function toggleCheck(li) {
+    const cb = li.querySelector('input[type="checkbox"]');
+    cb.checked = !cb.checked;
+    li.classList.toggle('checked', cb.checked);
+  }
+</script>
 </body>
 </html>
