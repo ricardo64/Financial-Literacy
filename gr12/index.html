@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 12 Financial Literacy — Lessons</title>
+    <style>
+        :root {
+            --bg: #eef2f7;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --blue: #1d4ed8;
+            --blue-mid: #2563eb;
+            --teal: #0d9488;
+            --green: #16a34a;
+            --amber: #d97706;
+            --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 28px 20px 60px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .pill-badge {
+            background: #dbeafe;
+            color: var(--blue);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            border-radius: 999px;
+        }
+
+        .back-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface);
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+            transition: transform 0.15s, border-color 0.15s;
+        }
+
+        .back-pill:hover {
+            transform: translateY(-1px);
+            border-color: #cbd5e1;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 55%, #0d9488 100%);
+            border-radius: 22px;
+            padding: 40px 44px;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            box-shadow: 0 18px 36px -14px rgba(29, 78, 216, 0.45);
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            margin: 0;
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+        }
+
+        .hero-visual {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 20px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; align-items: flex-start; padding: 28px; }
+            .lesson-grid { grid-template-columns: 1fr; }
+        }
+
+        .lesson-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 34px -10px rgba(15, 23, 42, 0.16);
+            border-color: #93c5fd;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .lesson-num {
+            background: #eff6ff;
+            color: var(--blue);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+
+        .lesson-duration {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .lesson-icon {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .lesson-card h2 {
+            margin: 0 0 8px 0;
+            font-size: 1.4rem;
+            color: var(--text-dark);
+        }
+
+        .lesson-card p {
+            margin: 0 0 18px 0;
+            font-size: 0.96rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+        }
+
+        .highlights {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 22px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .highlights li {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            color: var(--text-dark);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 8px;
+        }
+
+        .open-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 12px 20px;
+            border-radius: 12px;
+            transition: opacity 0.15s, transform 0.15s;
+        }
+
+        .open-btn:hover {
+            opacity: 0.94;
+            transform: translateY(-1px);
+        }
+
+        .open-btn.teal {
+            background: linear-gradient(135deg, #0f766e, #0d9488);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <a class="back-pill" href="../index.html">← All Financial Literacy Units</a>
+            <span class="pill-badge">Grade 12 Life Skills • 2 Lessons</span>
+        </div>
+
+        <header class="hero">
+            <div>
+                <h1>Grade 12 Financial Literacy</h1>
+                <p>Explore both interactive 50-minute lessons covering wealth mindsets, asset allocation, paychecks, and the 3-pillar pension system.</p>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                    <rect x="6" y="34" width="12" height="22" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+                    <rect x="26" y="22" width="12" height="34" rx="3" fill="#fde047"/>
+                    <rect x="46" y="10" width="12" height="46" rx="3" fill="#6ee7b7"/>
+                </svg>
+                <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="32" r="26" fill="#fbbf24" stroke="#ffffff" stroke-width="4"/>
+                    <text x="32" y="42" text-anchor="middle" font-size="30" font-weight="800" fill="#0f172a">€</text>
+                </svg>
+            </div>
+        </header>
+
+        <main class="lesson-grid">
+            <article class="lesson-card">
+                <div>
+                    <div class="card-top">
+                        <span class="lesson-num">Lesson 1 of 2</span>
+                        <span class="lesson-duration">50 Minutes</span>
+                    </div>
+                    <div class="lesson-icon">📈</div>
+                    <h2>Money, Mindsets and Markets</h2>
+                    <p>Compare income vs. wealth, sort assets from liabilities, explore the 4 main asset classes, and compete in the 5-year ETF portfolio challenge.</p>
+                    <ul class="highlights">
+                        <li>Asset vs. Liability Game</li>
+                        <li>Risk Ranking</li>
+                        <li>ETF Growth Sim</li>
+                        <li>5-Year Challenge</li>
+                    </ul>
+                </div>
+                <a class="open-btn" href="./Lesson-1/index.html">Open Lesson 1 →</a>
+            </article>
+
+            <article class="lesson-card">
+                <div>
+                    <div class="card-top">
+                        <span class="lesson-num" style="background:#f0fdfa; color:#0f766e;">Lesson 2 of 2</span>
+                        <span class="lesson-duration">50 Minutes</span>
+                    </div>
+                    <div class="lesson-icon">🏦</div>
+                    <h2>Decoding Your Paycheck & Pension Awareness</h2>
+                    <p>Understand Gross vs. Net pay, see why the State Pension leaves a gap, match the 3 pension pillars, and build a 45-year retirement plan.</p>
+                    <ul class="highlights">
+                        <li>Paycheck Anatomy</li>
+                        <li>3-Pillar Match</li>
+                        <li>Pension Gap Calc</li>
+                        <li>45-Year Challenge</li>
+                    </ul>
+                </div>
+                <a class="open-btn teal" href="./Lesson-2/index.html">Open Lesson 2 →</a>
+            </article>
+        </main>
+    </div>
+</body>
+</html>
