@@ -383,13 +383,21 @@
             flex-wrap: wrap;
         }
 
-        input[type="number"], input[type="text"], select {
+        input[type="number"], input[type="text"], select, textarea {
             background: #ffffff;
             border: 1px solid #cbd5e1;
             color: var(--text-dark);
             padding: 9px 12px;
             border-radius: 8px;
             font-size: 0.92rem;
+            font-family: inherit;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 68px;
+            margin-top: 6px;
+            resize: vertical;
         }
 
         table.sim-table {
@@ -470,6 +478,21 @@
             float: right;
         }
 
+        .btn-reveal {
+            background: linear-gradient(135deg, #d97706, #f59e0b);
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px -2px rgba(217, 119, 6, 0.35);
+            transition: transform 0.15s, opacity 0.15s;
+        }
+
+        .btn-reveal:hover { opacity: 0.94; transform: translateY(-1px); }
+
         .submission-banner {
             display: none;
             background: linear-gradient(135deg, #dcfce7 0%, #f0fdf4 100%);
@@ -511,6 +534,42 @@
             color: #166534;
         }
 
+        .report-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .btn-report {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #16a34a, #0d9488);
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px -2px rgba(22, 163, 74, 0.35);
+        }
+
+        .btn-report:hover { opacity: 0.92; }
+
+        .btn-copy {
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            box-shadow: 0 4px 10px -2px rgba(29, 78, 216, 0.35);
+        }
+
+        .report-feedback {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            margin-top: 8px;
+        }
+
         .controls-bar {
             margin-top: 18px;
             display: flex;
@@ -540,7 +599,7 @@
 
 <div class="page-shell">
     <div class="top-bar">
-        <a class="back-pill" href="./index.html">← All Grade 12 Lessons</a>
+        <a class="back-pill" href="../index.html">← All Grade 12 Lessons</a>
         <div class="meta-group">
             <span class="lesson-pill">Lesson 1 of 2 • 50 Minutes</span>
             <div class="slide-counter" id="counter">Slide 1 / 10</div>
@@ -599,8 +658,18 @@
                 </div>
             </div>
 
-            <div class="box box-gold" style="margin-top:16px;">
-                <strong>Key Insight:</strong> Income is cash <em>inflow</em>. Wealth is what you <em>keep and grow</em>. Most people confuse <strong>looking rich</strong> (spending on liabilities) with <strong>building wealth</strong> (owning assets).
+            <div style="margin-top:16px;">
+                <button type="button" class="btn-reveal" id="reveal-s1-btn" onclick="toggleSlide1Summary()">💡 Reveal Key Points &amp; Answer</button>
+
+                <div id="s1-summary" class="box box-gold" style="display:none; margin-top:12px;">
+                    <h3 style="margin-top:0; color:#92400e;">Answer: Person B is building real wealth 5× faster!</h3>
+                    <ul style="margin:0; padding-left:20px;">
+                        <li><strong>Income vs. Wealth:</strong> Income is cash <em>inflow</em>. Wealth is what you <em>keep and grow</em>.</li>
+                        <li><strong>The Savings Gap:</strong> Even though Person A earns 2.5× more, they only keep <strong>€2,000/yr</strong> (2% savings rate). Person B keeps <strong>€10,000/yr</strong> (25% savings rate).</li>
+                        <li><strong>10-Year Impact (no interest):</strong> Person A has €20,000 saved; Person B has <strong>€100,000 saved</strong>—before any investment growth.</li>
+                        <li><strong>Lifestyle Inflation:</strong> High income often gets spent on things that lose value. Most people confuse <strong>looking rich</strong> (spending on liabilities) with <strong>building wealth</strong> (owning assets).</li>
+                    </ul>
+                </div>
             </div>
         </div>
 
@@ -723,10 +792,10 @@
             <p style="font-size:0.86rem; font-weight:700; color:var(--accent-gold); margin: 4px 0;">TASK 1: Drag the 4 Asset Cards into slots ranked from HIGHEST RISK to LOWEST RISK:</p>
             
             <div class="drag-container" id="rank-card-pool" ondragover="allowDrop(event)" ondrop="dropGeneric(event)">
-                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="card-cash" data-rank="4" style="background:#0f766e;">1. Cash & Guaranteed Savings</div>
-                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="card-re" data-rank="3" style="background:#b45309;">2. Real Estate & REITs</div>
-                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="card-etf" data-rank="2" style="background:#1d4ed8;">3. Stocks & Broad-Market ETFs</div>
-                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="card-crypto" data-rank="1" style="background:#b91c1c;">4. Speculative Assets & Crypto</div>
+                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="card-etf" data-rank="2">Stocks &amp; Broad-Market ETFs</div>
+                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="card-cash" data-rank="4">Cash &amp; Guaranteed Savings</div>
+                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="card-crypto" data-rank="1">Speculative Assets &amp; Crypto</div>
+                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="card-re" data-rank="3">Real Estate &amp; REITs</div>
             </div>
 
             <div class="ranking-grid">
@@ -821,7 +890,7 @@
         <!-- SLIDE 8: 5-YEAR CLASS ETF TRADING COMPETITION -->
         <div class="slide">
             <h2>8. 5-Year Portfolio Challenge! <button class="btn-reset" onclick="resetBroker()">Reset Portfolio</button></h2>
-            <p style="font-size:0.88rem; margin-bottom:6px;">Invest your full <strong>€1,000 budget</strong> across funds below. Advance 5 market years, screenshot your final dashboard, and upload to Toddle!</p>
+            <p style="font-size:0.88rem; margin-bottom:6px;">Invest your full <strong>€1,000 budget</strong> across funds below. Advance 5 market years, then download your full lesson summary report on Slide 10 (or below) and upload to Toddle!</p>
 
             <div class="broker-container">
                 <!-- BUY ORDER FORM -->
@@ -888,15 +957,20 @@
                     <!-- TODDLE SUBMISSION BANNER WITH NAME INPUT & WINNER STAMP -->
                     <div class="submission-banner" id="toddle-banner">
                         <h3>🏆 DID YOU DOMINATE THE MARKET?</h3>
-                        <p>Year 5 is complete! Enter your name below, then take a screenshot of this dashboard and upload to Toddle!</p>
+                        <p>Year 5 is complete! Enter your name below, then continue to Slide 10 to answer your Exit Ticket and download your <strong>.txt</strong> report for Toddle!</p>
                         
                         <div class="name-box-wrapper">
                             <label for="student-name-input" style="font-size:0.85rem; font-weight:700; color:#14532d;">Student Name:</label>
-                            <input type="text" id="student-name-input" placeholder="Type your name here..." style="width:190px;" oninput="updateWinnerStamp()">
+                            <input type="text" id="student-name-input" placeholder="Type your name here..." style="width:190px;" oninput="syncStudentName(this.value)">
                         </div>
 
                         <div class="winner-stamp" id="winner-stamp-display">
                             Investor: <strong>[Your Name]</strong> | Final Worth: <strong>€1,000.00</strong> | Profit: <strong>0.0%</strong>
+                        </div>
+
+                        <div class="report-actions" style="justify-content:center;">
+                            <button class="btn-report" onclick="downloadLessonReport()">⬇️ Download .txt Report</button>
+                            <button class="btn-report btn-copy" onclick="copyLessonReport()">📋 Copy Summary</button>
                         </div>
                     </div>
                 </div>
@@ -925,21 +999,37 @@
 
         <!-- SLIDE 10 -->
         <div class="slide">
-            <h2>10. Lesson 1 Exit Ticket</h2>
-            <p>Before leaving today, write down brief answers to these two questions:</p>
+            <h2>10. Lesson 1 Exit Ticket & Report Submission</h2>
+            <p>Answer these two questions, then download your <strong>.txt summary report</strong> (includes your Slide 3, Slide 6, and Slide 8 scores!) to upload to Toddle.</p>
 
-            <div class="box box-blue" style="margin-top:16px;">
-                <ol style="padding-left:20px; margin:0;">
-                    <li style="margin-bottom:12px;">
-                        <strong>Question 1:</strong> Which asset class do you plan to use in your early 20s, and why?
-                    </li>
-                    <li>
-                        <strong>Question 2:</strong> Why is leaving 100% of your savings in a basic bank account a hidden financial risk over a 10-year period?
-                    </li>
-                </ol>
+            <div class="box box-blue" style="margin-top:14px;">
+                <div style="margin-bottom:14px;">
+                    <label for="exit-student-name" style="font-size:0.92rem; font-weight:700; color:var(--text-dark);">Your Full Name:</label><br>
+                    <input type="text" id="exit-student-name" placeholder="Type your full name..." style="width:100%; max-width:340px; margin-top:6px;" oninput="syncStudentName(this.value)">
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <label for="exit-q1" style="font-size:0.92rem; color:var(--text-dark);"><strong>Question 1:</strong> Which asset class do you plan to use in your early 20s, and why?</label>
+                    <textarea id="exit-q1" placeholder="Write your answer here..."></textarea>
+                </div>
+
+                <div>
+                    <label for="exit-q2" style="font-size:0.92rem; color:var(--text-dark);"><strong>Question 2:</strong> Why is leaving 100% of your savings in a basic bank account a hidden financial risk over a 10-year period?</label>
+                    <textarea id="exit-q2" placeholder="Write your answer here..."></textarea>
+                </div>
             </div>
 
-            <p style="margin-top:20px; color:var(--text-muted); font-size:0.88rem;">
+            <div class="box box-green" style="margin-top:16px;">
+                <h3 style="color:#166534; margin-bottom:6px;">Submit Your Work to Toddle</h3>
+                <p style="margin:0; font-size:0.9rem; color:#14532d;">Click below to generate one text file containing your quiz scores, 5-year portfolio results, and exit ticket answers.</p>
+                <div class="report-actions">
+                    <button class="btn-report" onclick="downloadLessonReport()">⬇️ Download Lesson Report (.txt)</button>
+                    <button class="btn-report btn-copy" onclick="copyLessonReport()">📋 Copy Summary to Clipboard</button>
+                </div>
+                <div class="report-feedback" id="report-feedback"></div>
+            </div>
+
+            <p style="margin-top:18px; color:var(--text-muted); font-size:0.88rem;">
                 NEXT LESSON preview: <em>Decoding Your Future Paycheck & The 3-Pillar Pension System!</em>
             </p>
         </div>
@@ -992,10 +1082,38 @@
     }
 
     document.addEventListener('keydown', (e) => {
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
         if (e.key === 'ArrowRight') changeSlide(1);
         if (e.key === 'ArrowLeft') changeSlide(-1);
     });
+
+    function toggleSlide1Summary() {
+        const box = document.getElementById('s1-summary');
+        const btn = document.getElementById('reveal-s1-btn');
+        const isHidden = box.style.display === 'none';
+        box.style.display = isHidden ? 'block' : 'none';
+        btn.innerHTML = isHidden ? '🙈 Hide Key Points' : '💡 Reveal Key Points &amp; Answer';
+    }
+
+    function syncStudentName(val) {
+        const s8 = document.getElementById('student-name-input');
+        const s10 = document.getElementById('exit-student-name');
+        if (s8 && s8.value !== val) s8.value = val;
+        if (s10 && s10.value !== val) s10.value = val;
+        if (marketYear === 5) updateWinnerStamp();
+    }
+
+    // SHUFFLE DRAG-AND-DROP CARDS ON LOAD
+    function shufflePool(poolId) {
+        const pool = document.getElementById(poolId);
+        if (!pool) return;
+        const items = Array.from(pool.children);
+        for (let i = items.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [items[i], items[j]] = [items[j], items[i]];
+        }
+        items.forEach(item => pool.appendChild(item));
+    }
 
     // DRAG AND DROP LOGIC
     function allowDrop(ev) { ev.preventDefault(); }
@@ -1013,6 +1131,26 @@
         checkGameScore();
     }
 
+    function getSlide3Score() {
+        const assetZone = document.getElementById('zone-assets');
+        const liabilityZone = document.getElementById('zone-liabilities');
+        let correct = 0;
+        let placed = 0;
+        Array.from(assetZone.children).forEach(child => {
+            if (child.dataset && child.dataset.type) {
+                placed++;
+                if (child.dataset.type === 'asset') correct++;
+            }
+        });
+        Array.from(liabilityZone.children).forEach(child => {
+            if (child.dataset && child.dataset.type) {
+                placed++;
+                if (child.dataset.type === 'liability') correct++;
+            }
+        });
+        return { correct, placed, total: 10 };
+    }
+
     function checkGameScore() {
         const pool = document.getElementById('item-pool');
         const status = document.getElementById('game-status');
@@ -1021,11 +1159,7 @@
             status.style.color = "var(--text-dark)";
             return;
         }
-        const assetZone = document.getElementById('zone-assets');
-        const liabilityZone = document.getElementById('zone-liabilities');
-        let correct = 0;
-        Array.from(assetZone.children).forEach(child => { if (child.dataset && child.dataset.type === 'asset') correct++; });
-        Array.from(liabilityZone.children).forEach(child => { if (child.dataset && child.dataset.type === 'liability') correct++; });
+        const { correct } = getSlide3Score();
         if (correct === 10) {
             status.textContent = "🎉 Perfect Score! 10 / 10 Assets & Liabilities correctly identified!";
             status.style.color = "var(--accent-green)";
@@ -1045,6 +1179,30 @@
         }
         dropTarget.appendChild(draggedElement);
         checkSlide6Status();
+    }
+
+    function getSlide6Scores() {
+        const slots = document.querySelectorAll('.rank-slot');
+        let rankCorrect = 0, rankPlaced = 0;
+        slots.forEach(slot => {
+            const item = slot.querySelector('.drag-item');
+            if (item) {
+                rankPlaced++;
+                if (item.dataset.rank === slot.dataset.rank) rankCorrect++;
+            }
+        });
+
+        const buckets = document.querySelectorAll('.bucket-box');
+        let scenCorrect = 0, scenPlaced = 0;
+        buckets.forEach(bucket => {
+            const items = bucket.querySelectorAll('.drag-item');
+            items.forEach(item => {
+                scenPlaced++;
+                if (item.dataset.bucket === bucket.dataset.bucket) scenCorrect++;
+            });
+        });
+
+        return { rankCorrect, rankPlaced, scenCorrect, scenPlaced };
     }
 
     function checkSlide6Status() {
@@ -1110,6 +1268,11 @@
         sp500: '🟡 S&P 500 ETF', 
         clean: '🔴 Clean Tech ETF' 
     };
+    const etfPlainNames = {
+        msci: 'MSCI World ETF',
+        sp500: 'S&P 500 ETF',
+        clean: 'Clean Tech ETF'
+    };
     
     let userCash = 1000.00;
     let userPortfolio = {
@@ -1168,7 +1331,6 @@
     function simulateMarketYear() {
         const msg = document.getElementById('broker-msg');
         
-        // Ensure students spend down to within €10 remaining cash before advancing
         if (marketYear === 0 && userCash >= 10.00) {
             msg.textContent = `MUST SPEND WITHIN €10 OF €1,000 BUDGET! You still have €${userCash.toFixed(2)} remaining. (Tip: Buy fractional shares like 0.2 to spend down!)`;
             msg.style.color = "var(--accent-red)";
@@ -1278,7 +1440,7 @@
         const sign = totalProfit >= 0 ? '+' : '';
 
         document.getElementById('winner-stamp-display').innerHTML = `
-            Investor: <strong>${nameInput}</strong> | Final Net Worth: <strong>€${totalWorth.toFixed(2)}</strong> | Total Profit: <strong style="color:${totalProfit >= 0 ? 'var(--accent-green)' : 'var(--accent-red)'};">${sign}${totalProfit.toFixed(2)} (${sign}${totalProfitPct.toFixed(1)}%)</strong>
+            Investor: <strong>${nameInput}</strong> | Final Net Worth: <strong>€${totalWorth.toFixed(2)}</strong> | Total Profit: <strong style="color:${totalProfit >= 0 ? 'var(--accent-green)' : 'var(--accent-red)'};">${sign}€${totalProfit.toFixed(2)} (${sign}${totalProfitPct.toFixed(1)}%)</strong>
         `;
     }
 
@@ -1295,17 +1457,116 @@
         document.getElementById('adv-btn').disabled = false;
         document.getElementById('buy-btn').disabled = false;
         document.getElementById('toddle-banner').style.display = "none";
-        document.getElementById('student-name-input').value = "";
         document.getElementById('broker-msg').textContent = "Portfolio reset to €1,000 cash balance.";
         document.getElementById('broker-msg').style.color = "var(--text-dark)";
         renderPortfolio();
         updateBrokerPrice();
     }
 
+    // GENERATE .TXT SUMMARY REPORT
+    function buildLessonReportText() {
+        const studentName = (
+            document.getElementById('exit-student-name').value ||
+            document.getElementById('student-name-input').value ||
+            'Unnamed Student'
+        ).trim();
+        const timestamp = new Date().toLocaleString();
+
+        const s3 = getSlide3Score();
+        const s6 = getSlide6Scores();
+
+        let investedCurrentTotal = 0;
+        let holdingsLines = [];
+        for (let key in userPortfolio) {
+            const h = userPortfolio[key];
+            if (h.shares > 0) {
+                const curVal = h.shares * currentPrices[key];
+                const pl = curVal - h.cost;
+                const plPct = h.cost > 0 ? (pl / h.cost) * 100 : 0;
+                const sign = pl >= 0 ? '+' : '';
+                investedCurrentTotal += curVal;
+                holdingsLines.push(
+                    `  - ${etfPlainNames[key]}: ${h.shares.toFixed(1)} shares | Cost: EUR ${h.cost.toFixed(2)} | Current: EUR ${curVal.toFixed(2)} | P/L: ${sign}EUR ${pl.toFixed(2)} (${sign}${plPct.toFixed(1)}%)`
+                );
+            }
+        }
+        const totalWorth = userCash + investedCurrentTotal;
+        const totalProfit = totalWorth - 1000.00;
+        const totalProfitPct = (totalProfit / 1000.00) * 100;
+        const pSign = totalProfit >= 0 ? '+' : '';
+
+        const q1 = (document.getElementById('exit-q1').value || '').trim() || '(No answer entered)';
+        const q2 = (document.getElementById('exit-q2').value || '').trim() || '(No answer entered)';
+
+        const lines = [
+            '====================================================',
+            'GRADE 12 LIFE SKILLS - LESSON 1 SUMMARY REPORT',
+            'Money, Mindsets and Markets',
+            '====================================================',
+            `Student Name: ${studentName}`,
+            `Submitted:    ${timestamp}`,
+            '',
+            '--- SLIDE 3: ASSET VS. LIABILITY SORT ---',
+            `Score: ${s3.correct} / ${s3.total} (${s3.placed} items placed)`,
+            '',
+            '--- SLIDE 6: ASSET CLASS CHALLENGE ---',
+            `Task 1 (Risk Ranking):    ${s6.rankCorrect} / 4 (${s6.rankPlaced} placed)`,
+            `Task 2 (Scenario Match):  ${s6.scenCorrect} / 3 (${s6.scenPlaced} placed)`,
+            '',
+            '--- SLIDE 8: 5-YEAR PORTFOLIO CHALLENGE ---',
+            `Market Year Reached: ${marketYear} / 5`,
+            `Remaining Cash:      EUR ${userCash.toFixed(2)}`,
+            `Total Net Worth:     EUR ${totalWorth.toFixed(2)}`,
+            `Total Profit / Loss: ${pSign}EUR ${totalProfit.toFixed(2)} (${pSign}${totalProfitPct.toFixed(1)}%)`,
+            'Holdings:',
+            holdingsLines.length > 0 ? holdingsLines.join('\n') : '  - (No shares purchased)',
+            '',
+            '--- SLIDE 10: EXIT TICKET ---',
+            'Q1: Which asset class do you plan to use in your early 20s, and why?',
+            q1,
+            '',
+            'Q2: Why is leaving 100% of your savings in a basic bank account a hidden financial risk over a 10-year period?',
+            q2,
+            '===================================================='
+        ];
+
+        return { studentName, text: lines.join('\n') };
+    }
+
+    function downloadLessonReport() {
+        const { studentName, text } = buildLessonReportText();
+        const safeName = studentName.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'Student';
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Gr12_Lesson1_Report_${safeName}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        const fb = document.getElementById('report-feedback');
+        if (fb) fb.textContent = `✅ Downloaded Gr12_Lesson1_Report_${safeName}.txt — upload this file to Toddle!`;
+    }
+
+    function copyLessonReport() {
+        const { text } = buildLessonReportText();
+        navigator.clipboard.writeText(text).then(() => {
+            const fb = document.getElementById('report-feedback');
+            if (fb) fb.textContent = '✅ Summary copied to clipboard! Paste it directly into Toddle.';
+        }).catch(() => {
+            const fb = document.getElementById('report-feedback');
+            if (fb) fb.textContent = '⚠️ Could not copy automatically — please use Download .txt Report instead.';
+        });
+    }
+
     window.onload = () => {
         updateSlide();
         updateSim();
         updateBrokerPrice();
+        shufflePool('rank-card-pool');
+        shufflePool('scenario-pool');
     };
 </script>
 </body>
