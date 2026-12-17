@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 12 Life Skills — Lesson 2: Paychecks & Pension Awareness</title>
+    <style>
+        :root {
+            --primary: #1d4ed8;
+            --primary-mid: #2563eb;
+            --teal: #0d9488;
+            --bg: #eef2f7;
+            --card-bg: #ffffff;
+            --soft-bg: #f8fafc;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --accent-green: #16a34a;
+            --accent-gold: #d97706;
+            --accent-red: #dc2626;
+            --border: #e2e8f0;
+            --shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.1);
+        }
+
+        * { box-sizing: border-box; }
+
+        html {
+            font-size: 17px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px 20px 40px;
+            min-height: 100vh;
+        }
+
+        .page-shell {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .back-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--card-bg);
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+        }
+
+        .back-pill:hover { border-color: #cbd5e1; }
+
+        .meta-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lesson-pill {
+            background: #dbeafe;
+            color: var(--primary);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .slide-counter {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 55%, #0d9488 100%);
+            border-radius: 22px;
+            padding: 28px 36px;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 18px 34px -16px rgba(29, 78, 216, 0.45);
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            margin: 0 0 6px 0;
+            font-size: 1.85rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            margin: 0;
+            font-size: 0.96rem;
+            color: rgba(255, 255, 255, 0.92);
+            max-width: 640px;
+        }
+
+        .hero-visual {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 18px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .step-nav {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; align-items: flex-start; padding: 24px; }
+            .step-nav { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .step-tab {
+            background: var(--soft-bg);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 9px 12px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.15s;
+            color: var(--text-dark);
+        }
+
+        .step-tab:hover { border-color: #93c5fd; }
+
+        .step-tab.active {
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            border-color: transparent;
+            color: #ffffff;
+            box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.45);
+        }
+
+        .step-tab small {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            opacity: 0.78;
+            margin-bottom: 2px;
+        }
+
+        .step-tab span {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 34px;
+            box-shadow: var(--shadow);
+        }
+
+        .slide.active {
+            display: block;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 1.6rem;
+            color: var(--text-dark);
+            border-bottom: 2px solid #dbeafe;
+            padding-bottom: 10px;
+        }
+
+        h3 { font-size: 1.1rem; color: var(--text-dark); margin-top: 0; }
+
+        p, li {
+            font-size: 0.96rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+        }
+
+        ul { padding-left: 22px; }
+        li { margin-bottom: 9px; }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+        }
+
+        .box {
+            background: var(--soft-bg);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 14px;
+        }
+
+        .box-green { border-left: 5px solid var(--accent-green); background: #f0fdf4; border-color: #bbf7d0; }
+        .box-red { border-left: 5px solid var(--accent-red); background: #fef2f2; border-color: #fecaca; }
+        .box-gold { border-left: 5px solid var(--accent-gold); background: #fffbeb; border-color: #fde68a; }
+        .box-blue { border-left: 5px solid var(--primary-mid); background: #eff6ff; border-color: #bfdbfe; }
+
+        .pillar-card {
+            background: var(--soft-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+            border-left: 5px solid var(--primary-mid);
+        }
+
+        .pillar-card h3 { margin: 0 0 6px 0; font-size: 1.05rem; color: var(--text-dark); }
+        .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; margin-left: 4px; }
+        .tag-low { background: #dcfce7; color: #166534; }
+        .tag-med { background: #fef3c7; color: #92400e; }
+        .tag-high { background: #fee2e2; color: #991b1b; }
+        .tag-blue { background: #dbeafe; color: #1e40af; }
+
+        .drag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: var(--soft-bg);
+            padding: 14px;
+            border-radius: 12px;
+            border: 2px dashed #cbd5e1;
+            min-height: 70px;
+            margin-bottom: 14px;
+        }
+
+        .drag-item {
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 2px 6px rgba(29, 78, 216, 0.22);
+        }
+
+        .drag-item:active { cursor: grabbing; }
+
+        .drop-zones-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .drop-zones-3 { grid-template-columns: 1fr; }
+        }
+
+        .drop-zone {
+            background: var(--soft-bg);
+            border: 2px dashed #cbd5e1;
+            border-radius: 14px;
+            padding: 14px;
+            min-height: 185px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .drop-zone.zone-gross { border-color: var(--primary-mid); background: #eff6ff; }
+        .drop-zone.zone-deduct { border-color: var(--accent-red); background: #fef2f2; }
+        .drop-zone.zone-net { border-color: var(--accent-green); background: #f0fdf4; }
+
+        .drop-zone h3 { margin: 0 0 6px 0; font-size: 0.96rem; text-align: center; }
+
+        .game-status {
+            margin-top: 12px;
+            font-weight: 700;
+            text-align: center;
+            font-size: 0.98rem;
+            color: var(--text-dark);
+        }
+
+        .scenario-buckets {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .scenario-buckets { grid-template-columns: 1fr; }
+        }
+
+        .bucket-box {
+            background: var(--soft-bg);
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 12px;
+            min-height: 130px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .bucket-box h4 {
+            margin: 0;
+            font-size: 0.92rem;
+            color: var(--primary);
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+        }
+
+        .sim-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 18px;
+            align-items: center;
+        }
+
+        input[type="number"], input[type="text"], select {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: var(--text-dark);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.96rem;
+        }
+
+        table.sim-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 14px;
+            background: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        table.sim-table th, table.sim-table td {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            text-align: left;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        table.sim-table th { background: #eff6ff; color: var(--primary); font-weight: 700; }
+        table.sim-table tfoot td { background: var(--soft-bg); font-weight: 700; }
+
+        .ratio-bar {
+            display: flex;
+            height: 30px;
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 14px 0;
+            background: var(--soft-bg);
+            border: 1px solid var(--border);
+        }
+
+        .ratio-segment {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #fff;
+            transition: width 0.3s ease;
+        }
+
+        .broker-container {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 18px;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .broker-container { grid-template-columns: 1fr; }
+        }
+
+        .broker-card {
+            background: var(--soft-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        .btn-buy {
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.94rem;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-buy:hover { opacity: 0.92; }
+
+        .btn-reset {
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            float: right;
+        }
+
+        .submission-banner {
+            display: none;
+            background: linear-gradient(135deg, #dcfce7 0%, #f0fdf4 100%);
+            border: 2px solid var(--accent-green);
+            border-radius: 14px;
+            padding: 14px;
+            margin-top: 14px;
+            text-align: center;
+        }
+
+        .submission-banner h3 {
+            margin: 0 0 6px 0;
+            color: #166534;
+            font-size: 1.05rem;
+        }
+
+        .winner-stamp {
+            background: #ffffff;
+            border: 1px dashed var(--accent-green);
+            border-radius: 8px;
+            padding: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #166534;
+            margin-top: 10px;
+        }
+
+        .controls-bar {
+            margin-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        button.btn-nav {
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.4);
+            transition: transform 0.15s, opacity 0.15s;
+        }
+
+        button.btn-nav:hover { transform: translateY(-1px); }
+        button.btn-nav:disabled { background: #cbd5e1; color: #64748b; box-shadow: none; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+<div class="page-shell">
+    <div class="top-bar">
+        <a class="back-pill" href="./index.html">← All Grade 12 Lessons</a>
+        <div class="meta-group">
+            <span class="lesson-pill">Lesson 2 of 2 • 50 Minutes</span>
+            <div class="slide-counter" id="counter">Slide 1 / 10</div>
+        </div>
+    </div>
+
+    <header class="hero">
+        <div>
+            <h1>Decoding Your Paycheck & Pension Awareness</h1>
+            <p>Grade 12 Life Skills — Understand Gross vs. Net pay, explore the 3-pillar pension system, and plan a 45-year strategy to close your retirement gap.</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+            <svg width="50" height="50" viewBox="0 0 64 64" fill="none">
+                <path d="M8 28L32 10L56 28V54H8V28Z" fill="#ffffff" fill-opacity="0.92"/>
+                <rect x="26" y="34" width="12" height="20" rx="2" fill="#0d9488"/>
+            </svg>
+            <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="26" fill="#fbbf24" stroke="#ffffff" stroke-width="4"/>
+                <text x="32" y="42" text-anchor="middle" font-size="30" font-weight="800" fill="#0f172a">€</text>
+            </svg>
+        </div>
+    </header>
+
+    <nav class="step-nav" aria-label="Lesson sections">
+        <button class="step-tab active" onclick="goToSlide(0)"><small>Slides 1–2</small><span>📄 Pay & Demographics</span></button>
+        <button class="step-tab" onclick="goToSlide(2)"><small>Slide 3</small><span>🗂️ Paycheck Sort</span></button>
+        <button class="step-tab" onclick="goToSlide(3)"><small>Slides 4–6</small><span>🏛️ 3 Pillars</span></button>
+        <button class="step-tab" onclick="goToSlide(6)"><small>Slides 7–8</small><span>🚀 Gap & Sim</span></button>
+        <button class="step-tab" onclick="goToSlide(8)"><small>Slides 9–10</small><span>🏁 Rules & Exit</span></button>
+    </nav>
+
+    <div class="slide-wrapper">
+
+        <!-- SLIDE 1 -->
+        <div class="slide active">
+            <h2>1. Your First Paycheck: Gross vs. Net</h2>
+            <p>Imagine you land your first full-time job earning <strong>€3,500 / month</strong>. Why doesn't €3,500 arrive in your bank account?</p>
+
+            <div class="grid-2">
+                <div class="box box-blue">
+                    <h3 style="color:var(--primary);">Gross Salary (Brutto): €3,500</h3>
+                    <p style="font-size:0.92rem;">The headline number written in your job contract before taxes and social security contributions are deducted.</p>
+                    <ul style="font-size:0.92rem;">
+                        <li>Income Tax (<em>Lohnsteuer</em>)</li>
+                        <li>Health & Nursing Insurance</li>
+                        <li>Unemployment Insurance</li>
+                        <li><strong>State Pension Contribution (~9.3%)</strong></li>
+                    </ul>
+                </div>
+                <div class="box box-green">
+                    <h3 style="color:var(--accent-green);">Net Salary (Netto): ~€2,320</h3>
+                    <p style="font-size:0.92rem;">What actually lands in your bank account to pay rent, groceries, travel, and fund your personal investments.</p>
+                    <div style="background:#ffffff; border:1px solid #bbf7d0; padding:12px; border-radius:10px; margin-top:12px; font-size:0.92rem; color:var(--text-dark);">
+                        <strong>Key Takeaway:</strong> Roughly <strong>33%</strong> goes to taxes & social safety nets—including your contribution to today's retirees!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide">
+            <h2>2. The Demographic Time Bomb</h2>
+            <p>How does the State Pension (<em>Gesetzliche Rente</em>) actually work? It is <strong>not</strong> a personal savings account with your name on it.</p>
+
+            <div class="box box-gold" style="margin-bottom:16px;">
+                <strong>The Generational Contract (<em>Umlageverfahren</em>):</strong> Today's workers pay monthly contributions that are immediately paid out to today's retirees. When you retire, the next generation of workers pays for you.
+            </div>
+
+            <div class="grid-3">
+                <div class="box box-green">
+                    <h3 style="color:var(--accent-green);">1960s</h3>
+                    <p style="font-size:1.5rem; font-weight:800; margin:6px 0; color:var(--text-dark);">6 Workers</p>
+                    <p style="font-size:0.9rem; margin:0;">supported <strong>1 retiree</strong>. Plenty of money in the system.</p>
+                </div>
+                <div class="box box-gold">
+                    <h3 style="color:var(--accent-gold);">Today</h3>
+                    <p style="font-size:1.5rem; font-weight:800; margin:6px 0; color:var(--text-dark);">~2 Workers</p>
+                    <p style="font-size:0.9rem; margin:0;">support <strong>1 retiree</strong>. System under heavy strain.</p>
+                </div>
+                <div class="box box-red">
+                    <h3 style="color:var(--accent-red);">2040+ (Your Era)</h3>
+                    <p style="font-size:1.5rem; font-weight:800; margin:6px 0; color:var(--text-dark);">~1.3 Workers</p>
+                    <p style="font-size:0.9rem; margin:0;">per retiree. State pension covers only <strong>~45–48%</strong> of your last salary!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide">
+            <h2>3. Interactive Challenge: Paycheck Anatomy</h2>
+            <p style="margin-bottom:12px;">Drag each paycheck item into the correct category below!</p>
+
+            <div class="drag-container" id="pay-pool" ondragover="allowDrop(event)" ondrop="dropPay(event)">
+                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="p1" data-cat="gross">Contract Base Salary (€3,500)</div>
+                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="p2" data-cat="deduct">Income Tax (Lohnsteuer)</div>
+                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="p3" data-cat="net">Take-Home Rent & Living Money</div>
+                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="p4" data-cat="deduct">State Pension Contribution (9.3%)</div>
+                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="p5" data-cat="gross">Annual Performance Bonus</div>
+                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="p6" data-cat="deduct">Public Health Insurance</div>
+                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="p7" data-cat="net">Personal ETF Savings Plan</div>
+                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="p8" data-cat="deduct">Unemployment Insurance</div>
+                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="p9" data-cat="net">Emergency Fund Transfer</div>
+            </div>
+
+            <div class="drop-zones-3">
+                <div class="drop-zone zone-gross" ondragover="allowDrop(event)" ondrop="dropPay(event)" id="zone-gross">
+                    <h3 style="color:var(--primary);">📄 GROSS PAY (Brutto)</h3>
+                </div>
+                <div class="drop-zone zone-deduct" ondragover="allowDrop(event)" ondrop="dropPay(event)" id="zone-deduct">
+                    <h3 style="color:var(--accent-red);">✂️ MANDATORY DEDUCTIONS</h3>
+                </div>
+                <div class="drop-zone zone-net" ondragover="allowDrop(event)" ondrop="dropPay(event)" id="zone-net">
+                    <h3 style="color:var(--accent-green);">💳 NET PAY & WEALTH (Netto)</h3>
+                </div>
+            </div>
+
+            <div class="game-status" id="pay-status">Sort all 9 items to check your score!</div>
+        </div>
+
+        <!-- SLIDE 4 -->
+        <div class="slide">
+            <h2>4. The 3-Pillar Pension System</h2>
+            <p style="margin-bottom:12px;">Because Pillar 1 alone leaves a huge income gap, modern retirement rests on <strong>3 Pillars</strong>:</p>
+
+            <div class="pillar-card" style="border-left-color: var(--accent-red);">
+                <h3>Pillar 1: State Pension (Gesetzliche Rente) <span class="tag tag-high">Mandatory</span> <span class="tag tag-med">Covers ~48%</span></h3>
+                <p style="margin:4px 0 0 0; font-size:0.92rem;">Funded automatically via payroll deductions (50% paid by you, 50% by your employer). Provides a basic safety net, but <strong>not enough</strong> to maintain your standard of living.</p>
+            </div>
+
+            <div class="pillar-card" style="border-left-color: var(--accent-gold);">
+                <h3>Pillar 2: Company Pension Plan (bAV — Betriebliche Altersvorsorge) <span class="tag tag-blue">Employer Match</span></h3>
+                <p style="margin:4px 0 0 0; font-size:0.92rem;">A workplace pension where you invest straight from your <strong>pre-tax Gross Salary</strong> (paying less income tax today) and your <strong>employer adds free extra money</strong> (at least +15%, often 50–100%).</p>
+            </div>
+
+            <div class="pillar-card" style="border-left-color: var(--accent-green);">
+                <h3>Pillar 3: Private Vorsorge (Personal Investments & ETFs) <span class="tag tag-low">Flexible & High Growth</span></h3>
+                <p style="margin:4px 0 0 0; font-size:0.92rem;">Your own private wealth—such as a low-cost Global ETF Sparplan, real estate, or private pension plans. Fully under your control to close the remaining retirement gap.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 5 -->
+        <div class="slide">
+            <h2>5. Group Challenge: The Pension Gap Detective</h2>
+            <p>In groups of 3–4, analyze <strong>Maya (Age 22)</strong> who plans to retire at age 67:</p>
+
+            <div class="box box-blue" style="margin-bottom:14px;">
+                <h3>Maya's Numbers at Retirement:</h3>
+                <ul style="margin:0; padding-left:20px; font-size:0.95rem;">
+                    <li>Projected Final Net Salary before retirement: <strong>€3,000 / month</strong></li>
+                    <li>Amount needed to keep her lifestyle (80% rule): <strong>€2,400 / month</strong></li>
+                    <li>Projected State Pension (Pillar 1 at 48%): <strong>€1,440 / month</strong></li>
+                </ul>
+            </div>
+
+            <div class="grid-2">
+                <div class="box box-red">
+                    <h3 style="color:var(--accent-red);">Task 1: Calculate the Gap</h3>
+                    <p style="font-size:0.92rem; margin:0;">How much money is Maya missing <strong>every single month</strong> in retirement if she relies only on the State Pension?</p>
+                </div>
+                <div class="box box-green">
+                    <h3 style="color:var(--accent-green);">Task 2: The Employer Trick</h3>
+                    <p style="font-size:0.92rem; margin:0;">Maya's company offers a <strong>100% match</strong> up to €100/month in her workplace pension (bAV). Why is turning this down equivalent to rejecting free salary?</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6 -->
+        <div class="slide">
+            <h2>6. Class Check: Match Scenarios to the Right Pillar</h2>
+            <p style="margin-bottom:10px;">Drag each real-world scenario into the Pension Pillar it belongs to:</p>
+
+            <div class="drag-container" id="pillar-pool" ondragover="allowDrop(event)" ondrop="dropPillar(event)">
+                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="sc1" data-pillar="pil-1">Automatic 9.3% payroll deduction on every payslip</div>
+                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="sc2" data-pillar="pil-2">Your boss adds free matching money into your workplace plan</div>
+                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="sc3" data-pillar="pil-3">Your personal €100/mo MSCI World ETF Sparplan</div>
+                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="sc4" data-pillar="pil-1">Paid out via today's workers supporting today's retirees</div>
+                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="sc5" data-pillar="pil-2">Invested straight from pre-tax Gross Pay to lower your taxes today</div>
+                <div class="drag-item" draggable="true" ondragstart="drag(event)" id="sc6" data-pillar="pil-3">Owning a paid-off apartment to live rent-free at 67</div>
+            </div>
+
+            <div class="scenario-buckets">
+                <div class="bucket-box" id="pil-1" data-pillar="pil-1" ondragover="allowDrop(event)" ondrop="dropPillar(event)">
+                    <h4>🏛️ Pillar 1: State Pension</h4>
+                </div>
+                <div class="bucket-box" id="pil-2" data-pillar="pil-2" ondragover="allowDrop(event)" ondrop="dropPillar(event)">
+                    <h4>🏢 Pillar 2: Company Pension (bAV)</h4>
+                </div>
+                <div class="bucket-box" id="pil-3" data-pillar="pil-3" ondragover="allowDrop(event)" ondrop="dropPillar(event)">
+                    <h4>🚀 Pillar 3: Private Vorsorge</h4>
+                </div>
+            </div>
+
+            <div class="game-status" id="pillar-status">Drag all 6 cards into their matching Pillars!</div>
+        </div>
+
+        <!-- SLIDE 7 -->
+        <div class="slide">
+            <h2>7. Live Simulator: Your Personal Pension Gap</h2>
+            <p>Enter an expected future monthly net salary to see how big the <strong>Pension Gap</strong> becomes:</p>
+
+            <div class="sim-controls">
+                <label for="net-salary-input"><strong>Expected Future Net Salary (€/mo):</strong></label>
+                <input type="number" id="net-salary-input" value="2800" min="1200" max="15000" step="100" oninput="updateGapSim()">
+            </div>
+
+            <div class="ratio-bar">
+                <div class="ratio-segment" id="bar-state" style="width:60%; background:var(--primary-mid);">State Pension (48%)</div>
+                <div class="ratio-segment" id="bar-gap" style="width:40%; background:var(--accent-red);">Monthly Gap (32%)</div>
+            </div>
+
+            <table class="sim-table">
+                <thead>
+                    <tr>
+                        <th>Retirement Metric</th>
+                        <th>Monthly Amount</th>
+                        <th>What It Means</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Target Retirement Income (80% Rule)</strong></td>
+                        <td id="gap-target" style="color:var(--text-dark); font-weight:bold;">€2,240 / mo</td>
+                        <td>Needed for housing, bills, healthcare, and hobbies</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pillar 1: Projected State Pension (~48%)</strong></td>
+                        <td id="gap-state" style="color:var(--primary); font-weight:bold;">€1,344 / mo</td>
+                        <td>What the government system pays you</td>
+                    </tr>
+                    <tr>
+                        <td><strong>⚠️ YOUR MONTHLY PENSION GAP</strong></td>
+                        <td id="gap-shortfall" style="color:var(--accent-red); font-weight:bold;">- €896 / mo</td>
+                        <td>Shortfall you must cover via Pillars 2 & 3</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nest Egg Needed at Age 67 (4% Rule)</strong></td>
+                        <td id="gap-nestegg" style="color:var(--accent-green); font-weight:bold;">€268,800</td>
+                        <td>Total capital needed to pay yourself that gap for 25+ years</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SLIDE 8: 3-PILLAR RETIREMENT BUILDER CHALLENGE -->
+        <div class="slide">
+            <h2>8. 3-Pillar Retirement Challenge! <button class="btn-reset" onclick="resetPensionSim()">Reset Plan</button></h2>
+            <p style="font-size:0.92rem; margin-bottom:8px;">You have <strong>€150/month</strong> from your net paycheck at age 22 to close a <strong>€250,000 Pension Gap</strong> by age 67 (45 years). Allocate your budget, run the 45-year simulation, enter your name, and screenshot for Toddle!</p>
+
+            <div class="broker-container">
+                <!-- ALLOCATION CONTROLS -->
+                <div class="broker-card">
+                    <h3 style="color:var(--primary);">🎛️ Allocate Monthly €150</h3>
+
+                    <label style="font-size:0.9rem; display:block; margin-bottom:6px; color:var(--text-dark);">
+                        🏢 <strong>Pillar 2: Company Pension (bAV)</strong><br>
+                        <span style="font-size:0.8rem; color:var(--accent-gold); font-weight:600;">Boss matches 100% up to €50/mo! (5.5% annual growth)</span>
+                    </label>
+                    <input type="number" id="alloc-bav" value="50" min="0" max="150" step="10" style="width:100%; margin-bottom:12px;" oninput="syncPensionBudget('bav')">
+
+                    <label style="font-size:0.9rem; display:block; margin-bottom:6px; color:var(--text-dark);">
+                        🚀 <strong>Pillar 3: Private Global ETF</strong><br>
+                        <span style="font-size:0.8rem; color:var(--accent-green); font-weight:600;">No employer match, higher market return (7.5% annual growth)</span>
+                    </label>
+                    <input type="number" id="alloc-etf" value="100" min="0" max="150" step="10" style="width:100%; margin-bottom:12px;" oninput="syncPensionBudget('etf')">
+
+                    <div style="font-size:0.9rem; margin-bottom:10px; background:#eff6ff; border:1px solid #bfdbfe; padding:10px; border-radius:8px; color:var(--text-dark);">
+                        Your Out-of-Pocket: <strong id="p-out-pocket">€150 / mo</strong><br>
+                        Free Boss Match Added: <strong id="p-boss-match" style="color:var(--accent-gold);">+ €50 / mo</strong><br>
+                        Total Working For You: <strong id="p-total-working" style="color:var(--accent-green);">€200 / mo</strong>
+                    </div>
+
+                    <button class="btn-buy" id="run-pension-btn" onclick="runPensionChallenge()">🚀 SIMULATE 45 YEARS TO AGE 67</button>
+                </div>
+
+                <!-- RESULTS DASHBOARD -->
+                <div class="broker-card">
+                    <h3 style="color:var(--accent-green);">🏦 Age 67 Retirement Nest Egg</h3>
+
+                    <table class="sim-table">
+                        <thead>
+                            <tr>
+                                <th>Pension Pillar</th>
+                                <th>Your Cash Paid</th>
+                                <th>Final Value at 67</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>🏢 Pillar 2 (Company bAV)</td>
+                                <td id="res-bav-paid">€0</td>
+                                <td id="res-bav-val" style="color:var(--accent-gold); font-weight:bold;">€0</td>
+                            </tr>
+                            <tr>
+                                <td>🚀 Pillar 3 (Private ETF)</td>
+                                <td id="res-etf-paid">€0</td>
+                                <td id="res-etf-val" style="color:var(--accent-green); font-weight:bold;">€0</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td>TOTAL NEST EGG</td>
+                                <td id="res-total-paid">€0</td>
+                                <td id="res-total-val" style="color:var(--text-dark);">€0</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <div id="pension-verdict" style="margin-top:10px; font-size:0.92rem; font-weight:bold; text-align:center;"></div>
+
+                    <!-- TODDLE SUBMISSION BANNER -->
+                    <div class="submission-banner" id="pension-toddle-banner">
+                        <h3>🏆 RETIREMENT READY AT 67!</h3>
+                        <p style="font-size:0.85rem; margin:0 0 8px 0; color:#14532d;">Enter your name below, screenshot this dashboard, and upload to Toddle!</p>
+                        
+                        <div style="display:flex; justify-content:center; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <label for="pension-student-name" style="font-size:0.85rem; font-weight:bold; color:#14532d;">Student Name:</label>
+                            <input type="text" id="pension-student-name" placeholder="Type your name..." style="width:190px; padding:6px 10px; font-size:0.9rem;" oninput="updatePensionStamp()">
+                        </div>
+
+                        <div class="winner-stamp" id="pension-winner-stamp">
+                            Planner: <strong>[Your Name]</strong> | Age 67 Nest Egg: <strong>€0</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9 -->
+        <div class="slide">
+            <h2>9. The 3 Golden Rules of Pension Awareness</h2>
+
+            <div class="box box-gold" style="margin-bottom:14px;">
+                <h3>1. Never Leave Free Employer Money on the Table</h3>
+                <p style="margin:0; font-size:0.95rem;">Always ask HR about your company pension (<em>bAV</em>) and capital-forming benefits (<em>Vermögenswirksame Leistungen — VL</em>). An employer match is an instant 50% to 100% risk-free return.</p>
+            </div>
+
+            <div class="box box-green" style="margin-bottom:14px;">
+                <h3>2. Close the Gap Early with Low-Cost ETFs</h3>
+                <p style="margin:0; font-size:0.95rem;">Starting a €100/month private ETF plan at age 22 builds over €350,000 by age 67. Waiting until age 42 requires over €450/month to reach the exact same goal.</p>
+            </div>
+
+            <div class="box box-red">
+                <h3>3. Watch Out for High-Fee Insurance Wrappers</h3>
+                <p style="margin:0; font-size:0.95rem;">Avoid signing complicated private pension insurance contracts with high upfront commissions (<em>Abschlusskosten</em>) and annual fees above 1.5%. Keep your Pillar 3 transparent and low-cost.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 10 -->
+        <div class="slide">
+            <h2>10. Lesson 2 Exit Ticket</h2>
+            <p>Before leaving today, write down brief answers to these two questions:</p>
+
+            <div class="box box-blue" style="margin-top:18px;">
+                <ol style="padding-left:22px; margin:0;">
+                    <li style="margin-bottom:14px;">
+                        <strong>Question 1:</strong> Why can't you rely solely on Pillar 1 (the State Pension) when you retire in the 2060s?
+                    </li>
+                    <li>
+                        <strong>Question 2:</strong> When you sign your first full-time job contract, what is the first question you should ask HR regarding Pillar 2?
+                    </li>
+                </ol>
+            </div>
+
+            <p style="margin-top:22px; color:var(--text-muted); font-size:0.9rem;">
+                NEXT LESSON preview: <em>Smart Budgeting, Taxes & Avoiding Lifestyle Creep!</em>
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="controls-bar">
+        <button class="btn-nav" id="prev-btn" onclick="changeSlide(-1)">← Previous</button>
+        <button class="btn-nav" id="next-btn" onclick="changeSlide(1)">Next →</button>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const stepTabs = document.querySelectorAll('.step-tab');
+    const counter = document.getElementById('counter');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+
+    function updateSlide() {
+        slides.forEach((slide, index) => {
+            slide.classList.toggle('active', index === currentSlide);
+        });
+        counter.textContent = `Slide ${currentSlide + 1} / ${slides.length}`;
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === slides.length - 1;
+
+        let activeTab = 0;
+        if (currentSlide <= 1) activeTab = 0;
+        else if (currentSlide === 2) activeTab = 1;
+        else if (currentSlide <= 5) activeTab = 2;
+        else if (currentSlide <= 7) activeTab = 3;
+        else activeTab = 4;
+
+        stepTabs.forEach((tab, idx) => tab.classList.toggle('active', idx === activeTab));
+    }
+
+    function goToSlide(idx) {
+        currentSlide = idx;
+        updateSlide();
+    }
+
+    function changeSlide(direction) {
+        currentSlide += direction;
+        if (currentSlide < 0) currentSlide = 0;
+        if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+        updateSlide();
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+        if (e.key === 'ArrowRight') changeSlide(1);
+        if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    // DRAG AND DROP (SLIDE 3: PAYCHECK ANATOMY)
+    function allowDrop(ev) { ev.preventDefault(); }
+    function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
+
+    function dropPay(ev) {
+        ev.preventDefault();
+        const data = ev.dataTransfer.getData("text");
+        const draggedElement = document.getElementById(data);
+        let dropTarget = ev.target;
+        while (!dropTarget.classList.contains('drop-zone') && !dropTarget.classList.contains('drag-container')) {
+            dropTarget = dropTarget.parentElement;
+        }
+        dropTarget.appendChild(draggedElement);
+        checkPayScore();
+    }
+
+    function checkPayScore() {
+        const pool = document.getElementById('pay-pool');
+        const status = document.getElementById('pay-status');
+        if (pool.children.length > 0) {
+            status.textContent = `Sort remaining ${pool.children.length} item(s) to check your score!`;
+            status.style.color = "var(--text-dark)";
+            return;
+        }
+        let correct = 0;
+        ['gross', 'deduct', 'net'].forEach(cat => {
+            const zone = document.getElementById(`zone-${cat}`);
+            Array.from(zone.children).forEach(child => {
+                if (child.dataset && child.dataset.cat === cat) correct++;
+            });
+        });
+        if (correct === 9) {
+            status.textContent = "🎉 Perfect Score! 9 / 9 Paycheck items sorted accurately!";
+            status.style.color = "var(--accent-green)";
+        } else {
+            status.textContent = `You scored ${correct} / 9. Check which items belong in another column!`;
+            status.style.color = "var(--accent-gold)";
+        }
+    }
+
+    // DRAG AND DROP (SLIDE 6: 3 PILLARS MATCH)
+    function dropPillar(ev) {
+        ev.preventDefault();
+        const data = ev.dataTransfer.getData("text");
+        const draggedElement = document.getElementById(data);
+        let dropTarget = ev.target;
+        while (!dropTarget.classList.contains('bucket-box') && !dropTarget.classList.contains('drag-container')) {
+            dropTarget = dropTarget.parentElement;
+        }
+        dropTarget.appendChild(draggedElement);
+        checkPillarStatus();
+    }
+
+    function checkPillarStatus() {
+        const pool = document.getElementById('pillar-pool');
+        const status = document.getElementById('pillar-status');
+        const buckets = document.querySelectorAll('.bucket-box');
+        let correct = 0, placed = 0;
+
+        buckets.forEach(bucket => {
+            const items = bucket.querySelectorAll('.drag-item');
+            if (items.length > 0) {
+                placed += items.length;
+                let allMatch = true;
+                items.forEach(item => {
+                    if (item.dataset.pillar === bucket.dataset.pillar) correct++;
+                    else allMatch = false;
+                });
+                bucket.style.borderColor = allMatch ? "var(--accent-green)" : "var(--accent-red)";
+            } else {
+                bucket.style.borderColor = "#cbd5e1";
+            }
+        });
+
+        if (pool.children.length === 0) {
+            if (correct === 6) {
+                status.textContent = "🎉 100% Correct! You mastered the 3-Pillar Pension System!";
+                status.style.color = "var(--accent-green)";
+            } else {
+                status.textContent = `${correct} / 6 correct. Buckets outlined in red have a misplaced card!`;
+                status.style.color = "var(--accent-red)";
+            }
+        } else {
+            status.textContent = `Placed ${placed} / 6 scenario cards...`;
+            status.style.color = "var(--accent-gold)";
+        }
+    }
+
+    // SIMULATOR LOGIC (SLIDE 7: PENSION GAP CALCULATOR)
+    function updateGapSim() {
+        const net = parseFloat(document.getElementById('net-salary-input').value) || 0;
+        const target = net * 0.80;
+        const state = net * 0.48;
+        const shortfall = Math.max(0, target - state);
+        const nestEgg = shortfall * 12 * 25;
+
+        document.getElementById('gap-target').textContent = `€${Math.round(target).toLocaleString()} / mo`;
+        document.getElementById('gap-state').textContent = `€${Math.round(state).toLocaleString()} / mo`;
+        document.getElementById('gap-shortfall').textContent = `- €${Math.round(shortfall).toLocaleString()} / mo`;
+        document.getElementById('gap-nestegg').textContent = `€${Math.round(nestEgg).toLocaleString()}`;
+    }
+
+    // SLIDE 8: 3-PILLAR RETIREMENT CHALLENGE
+    let finalNestEgg = 0;
+
+    function syncPensionBudget(changed) {
+        let bav = parseFloat(document.getElementById('alloc-bav').value) || 0;
+        let etf = parseFloat(document.getElementById('alloc-etf').value) || 0;
+
+        if (bav < 0) bav = 0;
+        if (bav > 150) bav = 150;
+        if (etf < 0) etf = 0;
+        if (etf > 150) etf = 150;
+
+        if (changed === 'bav') {
+            etf = 150 - bav;
+            document.getElementById('alloc-bav').value = bav;
+            document.getElementById('alloc-etf').value = etf;
+        } else {
+            bav = 150 - etf;
+            document.getElementById('alloc-etf').value = etf;
+            document.getElementById('alloc-bav').value = bav;
+        }
+
+        const bossMatch = Math.min(bav, 50);
+        const totalWorking = bav + bossMatch + etf;
+
+        document.getElementById('p-out-pocket').textContent = `€${(bav + etf).toFixed(0)} / mo`;
+        document.getElementById('p-boss-match').textContent = `+ €${bossMatch.toFixed(0)} / mo`;
+        document.getElementById('p-total-working').textContent = `€${totalWorking.toFixed(0)} / mo`;
+    }
+
+    function runPensionChallenge() {
+        const bav = parseFloat(document.getElementById('alloc-bav').value) || 0;
+        const etf = parseFloat(document.getElementById('alloc-etf').value) || 0;
+        const bossMatch = Math.min(bav, 50);
+
+        const months = 45 * 12;
+        const rBav = 0.055 / 12;
+        const rEtf = 0.075 / 12;
+
+        const totalMonthlyBav = bav + bossMatch;
+        const fvBav = totalMonthlyBav * ((Math.pow(1 + rBav, months) - 1) / rBav);
+        const fvEtf = etf * ((Math.pow(1 + rEtf, months) - 1) / rEtf);
+
+        const paidBav = bav * months;
+        const paidEtf = etf * months;
+        const totalPaid = paidBav + paidEtf;
+        finalNestEgg = fvBav + fvEtf;
+
+        document.getElementById('res-bav-paid').textContent = `€${Math.round(paidBav).toLocaleString()}`;
+        document.getElementById('res-bav-val').textContent = `€${Math.round(fvBav).toLocaleString()}`;
+        document.getElementById('res-etf-paid').textContent = `€${Math.round(paidEtf).toLocaleString()}`;
+        document.getElementById('res-etf-val').textContent = `€${Math.round(fvEtf).toLocaleString()}`;
+        document.getElementById('res-total-paid').textContent = `€${Math.round(totalPaid).toLocaleString()}`;
+        document.getElementById('res-total-val').textContent = `€${Math.round(finalNestEgg).toLocaleString()}`;
+
+        const verdict = document.getElementById('pension-verdict');
+        if (finalNestEgg >= 250000) {
+            verdict.textContent = `🎉 GOAL CRUSHED! You beat the €250,000 Pension Gap by €${Math.round(finalNestEgg - 250000).toLocaleString()}!`;
+            verdict.style.color = "var(--accent-green)";
+        } else {
+            verdict.textContent = `⚠️ Short by €${Math.round(250000 - finalNestEgg).toLocaleString()}! Hint: Did you capture the full €50 employer match?`;
+            verdict.style.color = "var(--accent-red)";
+        }
+
+        document.getElementById('pension-toddle-banner').style.display = "block";
+        updatePensionStamp();
+    }
+
+    function updatePensionStamp() {
+        const name = document.getElementById('pension-student-name').value.trim() || '[Your Name]';
+        const statusText = finalNestEgg >= 250000 ? 'GAP CLOSED ✅' : 'SHORTFALL ⚠️';
+        document.getElementById('pension-winner-stamp').innerHTML = `
+            Planner: <strong>${name}</strong> | Age 67 Nest Egg: <strong>€${Math.round(finalNestEgg).toLocaleString()}</strong> | Status: <strong>${statusText}</strong>
+        `;
+    }
+
+    function resetPensionSim() {
+        document.getElementById('alloc-bav').value = 50;
+        document.getElementById('alloc-etf').value = 100;
+        syncPensionBudget('bav');
+        finalNestEgg = 0;
+        ['res-bav-paid', 'res-bav-val', 'res-etf-paid', 'res-etf-val', 'res-total-paid', 'res-total-val'].forEach(id => {
+            document.getElementById(id).textContent = '€0';
+        });
+        document.getElementById('pension-verdict').textContent = '';
+        document.getElementById('pension-student-name').value = '';
+        document.getElementById('pension-toddle-banner').style.display = 'none';
+    }
+
+    window.onload = () => {
+        updateSlide();
+        updateGapSim();
+        syncPensionBudget('bav');
+    };
+</script>
+</body>
+</html>
